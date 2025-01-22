@@ -1,0 +1,15 @@
+{
+  "resourceName": "miracalStorage",
+  "policyUUID": "6e2a945a",
+  "bucketName": "miracal28ba3e362d4f406eac613c554cd737af",
+  "storageAccess": "auth",
+  "guestAccess": [],
+  "authAccess": [],
+  "groupAccess": {
+    "admins": [
+      "CREATE_AND_UPDATE",
+      "READ",
+      "DELETE"
+    ]
+  }
+}

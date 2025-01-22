@@ -1,0 +1,443 @@
+{
+  "components.MiraCalMainUI": {
+    "courses": "Courses",
+    "editCourses": "Edit Courses",
+    "home": "Home",
+    "settings": "Settings",
+    "users": "Users"
+  },
+  "components.MiraCalTable": {
+    "noData": "No Data",
+    "noResources": "No {{resource}}"
+  },
+  "components.MiraCalTablePagination": {
+    "displayedRows": "{{from}} - {{to}} / {{count}}",
+    "rowsPerPage": "Rows Per Page"
+  },
+  "components.UserMenu": {
+    "logout": "Log out",
+    "settings": "Settings",
+    "user": "User"
+  },
+  "components/MainMenu": {
+    "courses": "Courses",
+    "editCourses": "Edit Courses",
+    "home": "Home",
+    "settings": "Settings",
+    "users": "Users"
+  },
+  "components/MiraCalCsvField": {
+    "downloadTemplate": "Download template file",
+    "selectFile": "Select file"
+  },
+  "components/MiraCalFileUpload": {
+    "delete": "Delete",
+    "download": "Download",
+    "notSelected": "Not Selected",
+    "reset": "Reset",
+    "selectFile": "Select file",
+    "unchange": "Unchange: ",
+    "upload": "Upload: "
+  },
+  "courses/[groupId]/[courseId]/[resourceId]/(text)/index": {
+    "courses": "Courses",
+    "home": "Home"
+  },
+  "courses/[groupId]/[courseId]/[resourceId]/CourseResourceTab": {
+    "exercise": "Exercise",
+    "sampleCode": "Sample Code",
+    "text": "Text",
+    "video": "Video"
+  },
+  "courses/[groupId]/[courseId]/[resourceId]/exercise/index": {
+    "courses": "Courses",
+    "home": "Home"
+  },
+  "courses/[groupId]/[courseId]/[resourceId]/sampleCode/index": {
+    "courses": "Courses",
+    "home": "Home"
+  },
+  "courses/[groupId]/[courseId]/[resourceId]/video/index": {
+    "courses": "Courses",
+    "home": "Home"
+  },
+  "courses/[groupId]/[courseId]/CourseResourceTable": {
+    "clearFilter": "Clear Filter",
+    "name": "Name",
+    "search": "Search"
+  },
+  "courses/[groupId]/[courseId]/index": {
+    "courses": "Courses",
+    "home": "Home",
+    "noData": "No Data"
+  },
+  "courses/[groupId]/index": {
+    "courses": "Courses",
+    "home": "Home"
+  },
+  "courses/index": {
+    "courses": "Courses",
+    "home": "Home",
+    "noCourse": "There are no courses you are taking."
+  },
+  "editCourses/[groupId]/[courseId]/[resourceId]/EditCourseResourceForm": {
+    "exercise": "Exercise",
+    "id": "ID",
+    "name": "Name",
+    "no.": "No.",
+    "sampleCode": "Sample Code",
+    "save": "Save",
+    "saved": "Saved.",
+    "text": "Text",
+    "video": "Video"
+  },
+  "editCourses/[groupId]/[courseId]/[resourceId]/index": {
+    "editCourses": "Edit Courses",
+    "home": "Home"
+  },
+  "editCourses/[groupId]/[courseId]/batchCreate/BatchCreateForm": {
+    "delete": "Delete",
+    "fileNameHelp1": "The file name should match the pattern ResourceType_String_No_ResourceName.extension.",
+    "fileNameHelp2": "ResourceType can be 'テキスト', '問題集', 'サンプルコード', '動画'.",
+    "fileNameHelp3": "String should not include '_'.",
+    "fileNameHelp4": "No should be a string consisting only of numbers from 0 to 9. It will be used to sort resources.",
+    "fileNameHelp5": "ResourceName can be hierarchical by separating them with '_', such as 'Chapter1_Section2_Part3'.",
+    "invalidFileName": "Invalid filename",
+    "invalidNo": "Invalid No.",
+    "invalidNo2": "No. doesn't match with current data",
+    "invalidNo3": "No. doesn't match with other data",
+    "invalidResourceType": "Invalid resource type",
+    "notPDF": "Not PDF",
+    "notVideo": "Not Video",
+    "replace": "Replace",
+    "save": "Save",
+    "saved": "Saved.",
+    "selectFiles": "Select Files",
+    "textNotExists": "Corresponding text does not exist"
+  },
+  "editCourses/[groupId]/[courseId]/batchCreate/index": {
+    "batchCreate": "Batch Create",
+    "editCourses": "Edit Courses",
+    "home": "Home"
+  },
+  "editCourses/[groupId]/[courseId]/create/CreateCourseResourceForm": {
+    "exercise": "Exercise",
+    "name": "Name",
+    "no.": "No.",
+    "sampleCode": "Sample Code",
+    "save": "Save",
+    "saved": "Saved.",
+    "selectFile": "Select file",
+    "text": "Text",
+    "video": "Video"
+  },
+  "editCourses/[groupId]/[courseId]/create/index": {
+    "create": "Create",
+    "editCourses": "Edit Courses",
+    "home": "Home"
+  },
+  "editCourses/[groupId]/[courseId]/DeleteCourseResourceDialog": {
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "deleteText": "Delete Text",
+    "inputDelete": "Input \"delete\"",
+    "pushDeleteButton": "Input \"delete\" and push delete button to delete selected data.",
+    "resourceDeleted": "Rerouce deleted."
+  },
+  "editCourses/[groupId]/[courseId]/EditCoursesLinkTabs": {
+    "exercise": "Exercise",
+    "sampleCode": "Sample Code",
+    "text": "Text",
+    "video": "Video"
+  },
+  "editCourses/[groupId]/[courseId]/EditTextTable": {
+    "action": "Action",
+    "batchCreate": "Batch Create",
+    "clearFilter": "Clear Filter",
+    "clearSelection": "Clear Selection",
+    "create": "Create",
+    "delete": "Delete",
+    "editUsers": "Edit Users",
+    "id": "ID",
+    "name": "Name",
+    "no": "No.",
+    "search": "Search",
+    "selectedRows": "{{count}} selected"
+  },
+  "editCourses/[groupId]/[courseId]/editUsers/BulkEditUserDialog": {
+    "beginDate": "Begin Date",
+    "bulkEditUser": "Bulk Edit User",
+    "cancel": "Cancel",
+    "endDate": "End Date",
+    "isMember": "Member",
+    "save": "Save",
+    "saved": "Saved."
+  },
+  "editCourses/[groupId]/[courseId]/editUsers/EditUsersTable": {
+    "action": "Action",
+    "beginDate": "Begin Date",
+    "bulkEdit": "Bulk Edit",
+    "clearFilter": "Clear Filter",
+    "clearSelection": "Clear Selection",
+    "endDate": "End Date",
+    "id": "ID",
+    "isMember": "Member",
+    "name": "Name",
+    "search": "Search",
+    "selectedRows": "{{count}} selected",
+    "supplement": "Supplement",
+    "supplementCategory": "Supplement Category"
+  },
+  "editCourses/[groupId]/[courseId]/editUsers/index": {
+    "editCourses": "Edit Courses",
+    "editUsers": "Edit Users",
+    "home": "Home"
+  },
+  "editCourses/[groupId]/[courseId]/index": {
+    "editCourses": "Edit Courses",
+    "home": "Home"
+  },
+  "editCourses/[groupId]/index": {
+    "editCourses": "Edit Courses",
+    "home": "Home"
+  },
+  "editCourses/index": {
+    "editCourses": "Edit Courses",
+    "home": "Home",
+    "noCourse": "No courses exist. Create courses in the settings page."
+  },
+  "settings/(course)/[id]/EditCourseForm": {
+    "course": "Course",
+    "courseGroup": "Course Group",
+    "id": "ID",
+    "inputValue": "Input a value",
+    "save": "Save",
+    "saved": "Saved."
+  },
+  "settings/(course)/[id]/index": {
+    "home": "Home",
+    "settings": "Settings"
+  },
+  "settings/(course)/BulkEditCourseDialog": {
+    "bulkEditCourse": "Bulk Edit Course",
+    "cancel": "Cancel",
+    "courseGroup": "Course Group",
+    "inputValue": "Input a value",
+    "save": "Save",
+    "saved": "Saved."
+  },
+  "settings/(course)/CoursesTable.tsx": {
+    "action": "Action",
+    "bulkEdit": "Bulk Edit",
+    "clearSelection": "Clear Selection",
+    "course": "Course",
+    "courseGroup": "Course Group",
+    "createCourse": "Create Course",
+    "delete": "Delete",
+    "id": "ID",
+    "search": "Search",
+    "selectedRows": "{{count}} selected"
+  },
+  "settings/(course)/create/CreateCourseForm": {
+    "course": "Course",
+    "courseCreated": "Course created.",
+    "courseGroup": "Course Group",
+    "createCourse": "Create Course",
+    "inputValue": "Input a value"
+  },
+  "settings/(course)/create/index": {
+    "createCourse": "Create Course",
+    "home": "Home",
+    "settings": "Settings"
+  },
+  "settings/(course)/DeleteCourseDialog": {
+    "cancel": "Cancel",
+    "courseDeleted": "Course deleted.",
+    "delete": "Delete",
+    "deleteCourse": "Delete Course",
+    "deletionDescription": "The following courses will be deleted.",
+    "deletionWarning": "Deletion will delete all data related to the selected courses, including the resource files contained in the course, who is taking the course, and when the course begins and ends. It cannot be reverted.",
+    "inputDelete": "Input \"delete completely\"",
+    "pushDeleteButton": "Input \"delete completely\" and push delete button to delete selected data."
+  },
+  "settings/(course)/index": {
+    "home": "Home",
+    "settings": "Settings"
+  },
+  "settings/courseGroup/[id]/EditCourseGroupForm": {
+    "courseGroup": "Course Group",
+    "id": "ID",
+    "save": "Save",
+    "saved": "Saved."
+  },
+  "settings/courseGroup/[id]/index": {
+    "courseGroup": "Course Group",
+    "home": "Home",
+    "settings": "Settings"
+  },
+  "settings/courseGroup/CourseGroupsTable": {
+    "action": "Action",
+    "clearSelection": "Clear Selection",
+    "courseGroup": "Course Group",
+    "createCourseGroup": "Create Course Group",
+    "delete": "Delete",
+    "id": "ID",
+    "search": "Search",
+    "selectedRows": "{{count}} selected"
+  },
+  "settings/courseGroup/create/CreateCourseGroupForm": {
+    "courseGroup": "Course Group",
+    "courseGroupCreated": "Course Group created.",
+    "createCourseGroup": "Create Course Group"
+  },
+  "settings/courseGroup/create/index": {
+    "courseGroup": "Course Group",
+    "createCourseGroup": "Create Course Group",
+    "home": "Home",
+    "settings": "Settings"
+  },
+  "settings/courseGroup/DeleteCourseGroupDialog": {
+    "cancel": "Cancel",
+    "courseGroupDeleted": "Course Group deleted.",
+    "delete": "Delete",
+    "deleteCourseGroup": "Delete Course Group",
+    "inputDelete": "Input \"delete\"",
+    "pushDeleteButton": "Input \"delete\" and push delete button to delete selected data."
+  },
+  "settings/courseGroup/index": {
+    "courseGroup": "Course Group",
+    "home": "Home",
+    "settings": "Settings"
+  },
+  "settings/SettingsLinkTabs": {
+    "course": "Course",
+    "courseGroup": "Course Group"
+  },
+  "site.description": "Next.js勉強用サイト",
+  "site.name": "MiraCal",
+  "users.UsersTable": {
+    "action": "Action",
+    "bulkEdit": "Bulk Edit",
+    "bulkImport": "Bulk Import",
+    "clearFilter": "Clear Filter",
+    "clearSelection": "Clear Selection",
+    "delete": "Delete",
+    "email": "Mail Address",
+    "id": "ID",
+    "isAdmin": "Admin",
+    "name": "Name",
+    "refresh": "Refresh",
+    "register": "Register",
+    "search": "Search",
+    "selectedRows": "{{count}} selected",
+    "supplement": "Supplement",
+    "supplementCategory": "Supplement Category"
+  },
+  "users/[id]": {
+    "home": "Home",
+    "users": "Users"
+  },
+  "users/[id]/EditUserForm": {
+    "admin": "Admin",
+    "cannotRemoveFromAdmins": "Operating user must be admin.",
+    "email": "Mail Address",
+    "id": "ID",
+    "name": "Name",
+    "save": "Save",
+    "saved": "Saved.",
+    "supplement": "Supplement",
+    "supplementCategory": "Supplement Category"
+  },
+  "users/BulkEditUserDialog": {
+    "bulkEditUser": "Bulk Edit User",
+    "cancel": "Cancel",
+    "save": "Save",
+    "saved": "Saved.",
+    "supplement": "Supplement",
+    "supplementCategory": "Supplement Category"
+  },
+  "users/bulkImport": {
+    "bulkImport": "Bulk Import",
+    "home": "Home",
+    "users": "Users"
+  },
+  "users/bulkImport/BulkImportForm": {
+    "csv": "CSV",
+    "errorEmailInvalid": "Row {{index}}: Mail address is not valid.",
+    "errorEmailRequired": "Row {{index}}: Mail address is required.",
+    "errorIdAlreadyExists": "Row {{index}}: ID is already used.",
+    "errorIdRequired": "Row {{index}}: ID is required.",
+    "errorNameRequired": "Row {{index}}: Name is required.",
+    "errorNoValidData": "No valid data.",
+    "import": "Import",
+    "imported": "Imported.",
+    "inputError": "Input data has errors."
+  },
+  "users/bulkImport/PreviewTable": {
+    "email": "Mail Address",
+    "id": "ID",
+    "isAdmin": "Admin",
+    "name": "Name",
+    "supplement": "Supplement",
+    "supplementCategory": "Supplement Category"
+  },
+  "users/DeleteUserDialog": {
+    "cancel": "Cancel",
+    "cannotDeleteOperatingUser": "Current login user cannot be deleted.",
+    "delete": "Delete",
+    "deleteUser": "Delete User",
+    "inputDelete": "Input \"delete\"",
+    "pushDeleteButton": "Input \"delete\" and push delete button to delete selected users.",
+    "userDeleted": "Users deleted."
+  },
+  "users/index": {
+    "home": "Home",
+    "users": "Users"
+  },
+  "users/register": {
+    "home": "Home",
+    "register": "Register",
+    "users": "Users"
+  },
+  "users/register/RegisterUserForm": {
+    "admin": "Admin",
+    "email": "Mail Address",
+    "id": "ID",
+    "name": "Name",
+    "register": "Register",
+    "registered": "Registered.",
+    "supplement": "Supplement",
+    "supplementCategory": "Supplement Category"
+  },
+  "userSettings.ChangePasswordForm": {
+    "newPassword": "New password",
+    "newPasswordRepeat": "New password(retype)",
+    "newPaswordRepeatNotMatch": "New password(retype) doesn't match New password.",
+    "oldPassword": "Password",
+    "password": "Password",
+    "passwordChanged": "Password changed.",
+    "submit": "Change password"
+  },
+  "userSettings.ConfirmUserSettingsForm": {
+    "cancel": "Cancel",
+    "confirmationCode": "Code",
+    "emailChanged": "Mail address changed.",
+    "info": "Code is sent to {{confirmingEmail}}. To change mail address, input code.",
+    "inputConfirmationCode": "Input code",
+    "submit": "Submit"
+  },
+  "userSettings.EditUserSettingsForm": {
+    "email": "Mail address",
+    "info": "To change mail address, input code.",
+    "name": "Name",
+    "reset": "Reset",
+    "submit": "Save",
+    "successSave": "Changes saved.",
+    "userInfo": "User information",
+    "username": "User ID"
+  },
+  "userSettings.index": {
+    "home": "Home",
+    "settings": "Settings"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "api": {
+      "miracal": [
+        "Query"
+      ]
+    },
+    "storage": {
+      "miracalStorage": [
+        "read"
+      ]
+    }
+  },
+  "lambdaLayers": []
+}

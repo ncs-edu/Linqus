@@ -1,0 +1,42 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "lambda: miracalGetResourceURL",
+      "type": "node",
+      "request": "launch",
+      "skipFiles": ["<node_internals>/**"],
+      "program": "${workspaceFolder}/.vscode/debug.mjs",
+      "env": {
+        "API_MIRACAL_GRAPHQLAPIENDPOINTOUTPUT": "https://eoirdqb77rf2lhemyoex42aunu.appsync-api.ap-northeast-3.amazonaws.com/graphql",
+        "API_MIRACAL_GRAPHQLAPIIDOUTPUT": "7ue5mjcjmzbyteqybxmi2ggnke",
+        "AWS_REGION": "ap-northeast-3",
+        "STORAGE_MIRACALSTORAGE_BUCKETNAME": "miracal28ba3e362d4f406eac613c554cd737af956cd-staging"
+      }
+    },
+    {
+      "name": "Next.js: debug server-side",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run dev"
+    },
+    {
+      "name": "Next.js: debug client-side",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://localhost:3000"
+    },
+    {
+      "name": "Next.js: debug full stack",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run dev",
+      "serverReadyAction": {
+        "pattern": "- Local:.+(https?://.+)",
+        "uriFormat": "%s",
+        "action": "debugWithEdge",
+        "killOnServerStop": true
+      }
+    }
+  ]
+}

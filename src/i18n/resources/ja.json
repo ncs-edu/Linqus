@@ -1,0 +1,443 @@
+{
+  "components.MiraCalMainUI": {
+    "courses": "講座",
+    "editCourses": "講座編集",
+    "home": "ホーム",
+    "settings": "設定",
+    "users": "ユーザー"
+  },
+  "components.MiraCalTable": {
+    "noData": "データがありません",
+    "noResources": "{{resource}}がありません"
+  },
+  "components.MiraCalTablePagination": {
+    "displayedRows": "{{count}}件中の{{from}}件目から{{to}}件目",
+    "rowsPerPage": "ページあたりの件数"
+  },
+  "components.UserMenu": {
+    "logout": "ログアウト",
+    "settings": "設定",
+    "user": "ユーザー"
+  },
+  "components/MainMenu": {
+    "cources": "講座",
+    "editCources": "講座編集",
+    "home": "ホーム",
+    "settings": "設定",
+    "users": "ユーザー"
+  },
+  "components/MiraCalCsvField": {
+    "downloadTemplate": "テンプレートファイルをダウンロード",
+    "selectFile": "ファイル選択"
+  },
+  "components/MiraCalFileUpload": {
+    "delete": "削除",
+    "download": "ダウンロード",
+    "notSelected": "未選択",
+    "reset": "リセット",
+    "selectFile": "ファイル選択",
+    "unchange": "変更なし: ",
+    "upload": "アップロード: "
+  },
+  "courses/[groupId]/[courseId]/[resourceId]/(text)/index": {
+    "courses": "講座",
+    "home": "ホーム"
+  },
+  "courses/[groupId]/[courseId]/[resourceId]/CourseResourceTab": {
+    "exercise": "問題集",
+    "sampleCode": "サンプルコード",
+    "text": "テキスト",
+    "video": "解説動画"
+  },
+  "courses/[groupId]/[courseId]/[resourceId]/exercise/index": {
+    "courses": "講座",
+    "home": "ホーム"
+  },
+  "courses/[groupId]/[courseId]/[resourceId]/sampleCode/index": {
+    "courses": "講座",
+    "home": "ホーム"
+  },
+  "courses/[groupId]/[courseId]/[resourceId]/video/index": {
+    "courses": "講座",
+    "home": "ホーム"
+  },
+  "courses/[groupId]/[courseId]/CourseResourceTable": {
+    "clearFilter": "フィルタ解除",
+    "name": "名前",
+    "search": "検索"
+  },
+  "courses/[groupId]/[courseId]/index": {
+    "courses": "講座",
+    "home": "ホーム",
+    "noData": "データがありません"
+  },
+  "courses/[groupId]/index": {
+    "courses": "講座",
+    "home": "ホーム"
+  },
+  "courses/index": {
+    "courses": "講座",
+    "home": "ホーム",
+    "noCourse": "受講している講座がありません。"
+  },
+  "editCourses/[groupId]/[courseId]/[resourceId]/EditCourseResourceForm": {
+    "exercise": "問題集",
+    "id": "ID",
+    "name": "名前",
+    "no.": "No.",
+    "sampleCode": "サンプルコード",
+    "save": "保存",
+    "saved": "保存しました。",
+    "text": "テキスト",
+    "video": "動画"
+  },
+  "editCourses/[groupId]/[courseId]/[resourceId]/index": {
+    "editCourses": "講座編集",
+    "home": "ホーム"
+  },
+  "editCourses/[groupId]/[courseId]/batchCreate/BatchCreateForm": {
+    "delete": "削除",
+    "fileNameHelp1": "ファイル名は リソースタイプ_文字列_No_リソース名.拡張子 というパターンに合致するようにします。",
+    "fileNameHelp2": "リソースタイプは「テキスト」「問題集」「サンプルコード」「動画」のいずれかとします。",
+    "fileNameHelp3": "文字列の部分は「_」を含めないようにします。",
+    "fileNameHelp4": "Noは0～9の数値のみで構成された文字列とします。この文字列はリソースのソートに使用されます。",
+    "fileNameHelp5": "リソース名は「1章_2節_3項」のように「_」で区切ることで階層化することができます。",
+    "invalidFileName": "ファイル名が不正",
+    "invalidNo": "Noが不正",
+    "invalidNo2": "Noが登録データと一致しない",
+    "invalidNo3": "名前が一致するがNoが一致しないリソースが存在する",
+    "invalidResourceType": "リソースタイプが不正",
+    "notPDF": "ファイルがPDFではない",
+    "notVideo": "ファイルが動画ではない",
+    "replace": "更新",
+    "save": "保存",
+    "saved": "保存しました。",
+    "selectFiles": "ファイル選択",
+    "textNotExists": "対応するテキストが存在しない"
+  },
+  "editCourses/[groupId]/[courseId]/batchCreate/index": {
+    "batchCreate": "一括作成",
+    "editCourses": "講座編集",
+    "home": "ホーム"
+  },
+  "editCourses/[groupId]/[courseId]/create/CreateCourseResourceForm": {
+    "exercise": "問題集",
+    "name": "名前",
+    "no.": "No.",
+    "sampleCode": "サンプルコード",
+    "save": "保存",
+    "saved": "保存しました。",
+    "selectFile": "ファイルを選択してください",
+    "text": "テキスト",
+    "video": "動画"
+  },
+  "editCourses/[groupId]/[courseId]/create/index": {
+    "create": "新規作成",
+    "editCourses": "講座編集",
+    "home": "ホーム"
+  },
+  "editCourses/[groupId]/[courseId]/DeleteCourseResourceDialog": {
+    "cancel": "キャンセル",
+    "delete": "削除",
+    "deleteText": "テキスト削除",
+    "inputDelete": "「delete」を入力してください。",
+    "pushDeleteButton": "選択中の{{count}}件のデータを削除するには「delete」を入力してから削除ボタンを押してください。",
+    "resourceDeleted": "リソースを削除しました。"
+  },
+  "editCourses/[groupId]/[courseId]/EditCoursesLinkTabs": {
+    "exercise": "問題集",
+    "sampleCode": "サンプルコード",
+    "text": "テキスト",
+    "video": "解説動画"
+  },
+  "editCourses/[groupId]/[courseId]/EditTextTable": {
+    "action": "操作",
+    "batchCreate": "一括作成",
+    "clearFilter": "フィルタ解除",
+    "clearSelection": "選択解除",
+    "create": "新規作成",
+    "delete": "削除",
+    "editUsers": "講座受講ユーザー",
+    "id": "ID",
+    "name": "名前",
+    "no": "No.",
+    "search": "検索",
+    "selectedRows": "{{count}}件選択中"
+  },
+  "editCourses/[groupId]/[courseId]/editUsers/BulkEditUserDialog": {
+    "beginDate": "開始日",
+    "bulkEditUser": "ユーザー一括編集",
+    "cancel": "キャンセル",
+    "endDate": "終了日",
+    "isMember": "受講者",
+    "save": "保存",
+    "saved": "保存しました。"
+  },
+  "editCourses/[groupId]/[courseId]/editUsers/EditUsersTable": {
+    "action": "操作",
+    "beginDate": "開始日",
+    "bulkEdit": "一括編集",
+    "clearFilter": "フィルタ解除",
+    "clearSelection": "選択解除",
+    "endDate": "終了日",
+    "id": "ID",
+    "isMember": "受講者",
+    "name": "氏名",
+    "search": "検索",
+    "selectedRows": "{{count}}件選択中",
+    "supplement": "補足",
+    "supplementCategory": "補足分類"
+  },
+  "editCourses/[groupId]/[courseId]/editUsers/index": {
+    "editCourses": "講座編集",
+    "editUsers": "講座受講ユーザー",
+    "home": "ホーム"
+  },
+  "editCourses/[groupId]/[courseId]/index": {
+    "editCourses": "講座編集",
+    "home": "ホーム"
+  },
+  "editCourses/[groupId]/index": {
+    "editCourses": "講座編集",
+    "home": "ホーム"
+  },
+  "editCourses/index": {
+    "editCourses": "講座編集",
+    "home": "ホーム",
+    "noCourse": "講座が存在しません。設定ページで講座を作成してください。"
+  },
+  "settings/(course)/[id]/EditCourseForm": {
+    "course": "講座",
+    "courseGroup": "講座分類",
+    "id": "ID",
+    "inputValue": "値を入力してください",
+    "save": "保存",
+    "saved": "保存しました。"
+  },
+  "settings/(course)/[id]/index": {
+    "home": "ホーム",
+    "settings": "設定"
+  },
+  "settings/(course)/BulkEditCourseDialog": {
+    "bulkEditCourse": "講座一括編集",
+    "cancel": "キャンセル",
+    "courseGroup": "講座分類",
+    "inputValue": "値を入力してください",
+    "save": "保存",
+    "saved": "保存しました。"
+  },
+  "settings/(course)/CoursesTable.tsx": {
+    "action": "操作",
+    "bulkEdit": "一括編集",
+    "clearSelection": "選択解除",
+    "course": "講座",
+    "courseGroup": "講座分類",
+    "createCourse": "講座を追加",
+    "delete": "削除",
+    "id": "ID",
+    "search": "検索",
+    "selectedRows": "{{count}}件選択中"
+  },
+  "settings/(course)/create/CreateCourseForm": {
+    "course": "講座",
+    "courseCreated": "講座を作成しました。",
+    "courseGroup": "講座分類",
+    "createCourse": "講座作成",
+    "inputValue": "値を入力してください"
+  },
+  "settings/(course)/create/index": {
+    "createCourse": "講座作成",
+    "home": "ホーム",
+    "settings": "設定"
+  },
+  "settings/(course)/DeleteCourseDialog": {
+    "cancel": "キャンセル",
+    "courseDeleted": "講座を削除しました。",
+    "delete": "削除",
+    "deleteCourse": "講座削除",
+    "deletionDescription": "次の講座が削除されます。",
+    "deletionWarning": "削除を実行すると、講座に含まれるリソースファイル、誰が受講しているか、受講期間はいつからいつまでか、などの選択中の講座に関連するデータがすべて削除されます。元に戻すことはできません。",
+    "inputDelete": "「delete completely」を入力してください。",
+    "pushDeleteButton": "選択中の{{count}}件の講座を削除するには「delete completely」を入力してから削除ボタンを押してください。"
+  },
+  "settings/(course)/index": {
+    "home": "ホーム",
+    "settings": "設定"
+  },
+  "settings/courseGroup/[id]/EditCourseGroupForm": {
+    "courseGroup": "講座分類",
+    "id": "ID",
+    "save": "保存",
+    "saved": "保存しました。"
+  },
+  "settings/courseGroup/[id]/index": {
+    "courseGroup": "講座分類",
+    "home": "ホーム",
+    "settings": "設定"
+  },
+  "settings/courseGroup/CourseGroupsTable": {
+    "action": "操作",
+    "clearSelection": "選択解除",
+    "courseGroup": "講座分類",
+    "createCourseGroup": "講座分類を追加",
+    "delete": "削除",
+    "id": "ID",
+    "search": "検索",
+    "selectedRows": "{{count}}件選択中"
+  },
+  "settings/courseGroup/create/CreateCourseGroupForm": {
+    "courseGroup": "講座分類",
+    "courseGroupCreated": "講座分類を作成しました。",
+    "createCourseGroup": "講座分類作成"
+  },
+  "settings/courseGroup/create/index": {
+    "courseGroup": "講座分類",
+    "createCourseGroup": "講座分類作成",
+    "home": "ホーム",
+    "settings": "設定"
+  },
+  "settings/courseGroup/DeleteCourseGroupDialog": {
+    "cancel": "キャンセル",
+    "courseGroupDeleted": "講座分類を削除しました。",
+    "delete": "削除",
+    "deleteCourseGroup": "講座分類削除",
+    "inputDelete": "「delete」を入力してください。",
+    "pushDeleteButton": "選択中の{{count}}件のデータを削除するには「delete」を入力してから削除ボタンを押してください。"
+  },
+  "settings/courseGroup/index": {
+    "courseGroup": "講座分類",
+    "home": "ホーム",
+    "settings": "設定"
+  },
+  "settings/SettingsLinkTabs": {
+    "course": "講座",
+    "courseGroup": "講座分類"
+  },
+  "site.description": "Next.js勉強用サイト",
+  "site.name": "MiraCal",
+  "users.UsersTable": {
+    "action": "操作",
+    "bulkEdit": "一括編集",
+    "bulkImport": "一括取込",
+    "clearFilter": "フィルタ解除",
+    "clearSelection": "選択解除",
+    "delete": "削除",
+    "email": "メールアドレス",
+    "id": "ID",
+    "isAdmin": "管理者",
+    "name": "氏名",
+    "refresh": "更新",
+    "register": "登録",
+    "search": "検索",
+    "selectedRows": "{{count}}件選択中",
+    "supplement": "補足",
+    "supplementCategory": "補足分類"
+  },
+  "users/[id]": {
+    "home": "ホーム",
+    "users": "ユーザー"
+  },
+  "users/[id]/EditUserForm": {
+    "admin": "管理者",
+    "cannotRemoveFromAdmins": "操作中のユーザーを管理者ではなくすることはできません",
+    "email": "メールアドレス",
+    "id": "ID",
+    "name": "氏名",
+    "save": "保存",
+    "saved": "保存しました。",
+    "supplement": "補足",
+    "supplementCategory": "補足分類"
+  },
+  "users/BulkEditUserDialog": {
+    "bulkEditUser": "ユーザー一括編集",
+    "cancel": "キャンセル",
+    "save": "保存",
+    "saved": "保存しました。",
+    "supplement": "補足",
+    "supplementCategory": "補足分類"
+  },
+  "users/bulkImport": {
+    "bulkImport": "一括取込",
+    "home": "ホーム",
+    "users": "ユーザー"
+  },
+  "users/bulkImport/BulkImportForm": {
+    "csv": "CSV",
+    "errorEmailInvalid": "{{index}}件目: メールアドレスが正しくありません。",
+    "errorEmailRequired": "{{index}}件目: メールアドレスが入力されていません。",
+    "errorIdAlreadyExists": "{{index}}件目: 入力されたIDは既に使用されています。",
+    "errorIdRequired": "{{index}}件目: IDが入力されていません。",
+    "errorNameRequired": "{{index}}件目: 氏名が入力されていません。",
+    "errorNoValidData": "有効なデータが入力されていません。",
+    "import": "取込",
+    "imported": "取り込みました。",
+    "inputError": "入力データにエラーがあります。"
+  },
+  "users/bulkImport/PreviewTable": {
+    "email": "メールアドレス",
+    "id": "ID",
+    "isAdmin": "管理者",
+    "name": "氏名",
+    "supplement": "補足",
+    "supplementCategory": "補足分類"
+  },
+  "users/DeleteUserDialog": {
+    "cancel": "キャンセル",
+    "cannotDeleteOperatingUser": "操作中のユーザーを削除することはできません。",
+    "delete": "削除",
+    "deleteUser": "ユーザー削除",
+    "inputDelete": "「delete」を入力してください。",
+    "pushDeleteButton": "選択中の{{count}}件のユーザーを削除するには「delete」を入力してから削除ボタンを押してください。",
+    "userDeleted": "ユーザーを削除しました。"
+  },
+  "users/index": {
+    "home": "ホーム",
+    "users": "ユーザー"
+  },
+  "users/register": {
+    "home": "ホーム",
+    "register": "登録",
+    "users": "ユーザー"
+  },
+  "users/register/RegisterUserForm": {
+    "admin": "管理者",
+    "email": "メールアドレス",
+    "id": "ID",
+    "name": "氏名",
+    "register": "登録",
+    "registered": "登録しました。",
+    "supplement": "補足",
+    "supplementCategory": "補足分類"
+  },
+  "userSettings.ChangePasswordForm": {
+    "newPassword": "新しいパスワード",
+    "newPasswordRepeat": "新しいパスワード(確認用)",
+    "newPaswordRepeatNotMatch": "新しいパスワードと同じ値を入力してください",
+    "oldPassword": "パスワード",
+    "password": "パスワード",
+    "passwordChanged": "パスワードを変更しました。",
+    "submit": "パスワードを変更"
+  },
+  "userSettings.ConfirmUserSettingsForm": {
+    "cancel": "キャンセル",
+    "confirmationCode": "確認コード",
+    "emailChanged": "メールアドレスを変更しました。",
+    "info": "{{confirmingEmail}}に確認コードが送信されました。確認コードを入力することでメールアドレスが変更されます。",
+    "inputConfirmationCode": "確認コード入力",
+    "submit": "入力"
+  },
+  "userSettings.EditUserSettingsForm": {
+    "email": "メールアドレス",
+    "info": "メールアドレスを変更するには確認コードを入力してください。",
+    "name": "氏名",
+    "reset": "リセット",
+    "submit": "保存",
+    "successSave": "変更を保存しました。",
+    "userInfo": "ユーザー情報",
+    "username": "ユーザーID"
+  },
+  "userSettings.index": {
+    "home": "ホーム",
+    "settings": "設定"
+  }
+}

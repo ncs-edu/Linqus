@@ -1,0 +1,82 @@
+{
+  "typeName": "Query",
+  "fieldName": "getResourceURL",
+  "arguments": {
+      "filePath": "public/4776e668-d79b-4b96-8033-f8cab0ec71d0/9da26750-1043-438c-96af-ad5d2e218400/text/夏期講習_00表紙_0506.pdf"
+  },
+  "identity": {
+      "claims": {
+          "sub": "253a37d0-c081-706b-a06e-abfced09ab86",
+          "cognito:groups": [
+              "users"
+          ],
+          "email_verified": true,
+          "cognito:preferred_role": "arn:aws:iam::590183797717:role/ap-northeast-3_k8c29B4mu-usersGroupRole",
+          "iss": "https://cognito-idp.ap-northeast-3.amazonaws.com/ap-northeast-3_k8c29B4mu",
+          "cognito:username": "f",
+          "origin_jti": "a4505ae8-bfa2-4eb1-818b-7058e0ce8e91",
+          "cognito:roles": [
+              "arn:aws:iam::590183797717:role/ap-northeast-3_k8c29B4mu-usersGroupRole"
+          ],
+          "aud": "2c8c3pmnf0qkf564n71o22c3sc",
+          "event_id": "7aa40a71-bbc8-493a-9d12-97259b72dcc0",
+          "token_use": "id",
+          "auth_time": 1722387443,
+          "name": "f",
+          "exp": 1722391043,
+          "iat": 1722387443,
+          "jti": "c66e16eb-6fea-4d54-8f2c-1f8970ea2fa8",
+          "email": "kuroda.mitsuhiko@nittohcs.jp"
+      },
+      "defaultAuthStrategy": "ALLOW",
+      "groups": [
+          "users"
+      ],
+      "issuer": "https://cognito-idp.ap-northeast-3.amazonaws.com/ap-northeast-3_k8c29B4mu",
+      "sourceIp": [
+          "219.166.136.64"
+      ],
+      "sub": "253a37d0-c081-706b-a06e-abfced09ab86",
+      "username": "f"
+  },
+  "source": null,
+  "request": {
+      "headers": {
+          "x-forwarded-for": "219.166.136.64, 3.172.8.83",
+          "cloudfront-viewer-country": "JP",
+          "cloudfront-is-tablet-viewer": "false",
+          "x-amzn-requestid": "8e02586b-4129-4111-ae43-9ac3803e98f8",
+          "via": "2.0 c3a2a3a54087ab055a943dd98dfac028.cloudfront.net (CloudFront)",
+          "cloudfront-forwarded-proto": "https",
+          "origin": "https://ap-northeast-3.console.aws.amazon.com",
+          "content-length": "225",
+          "x-forwarded-proto": "https",
+          "accept-language": "ja,en-US;q=0.7,en;q=0.3",
+          "host": "eoirdqb77rf2lhemyoex42aunu.appsync-api.ap-northeast-3.amazonaws.com",
+          "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:128.0) Gecko/20100101 Firefox/128.0",
+          "cloudfront-is-mobile-viewer": "false",
+          "accept": "application/json, text/plain, */*",
+          "priority": "u=0",
+          "cloudfront-viewer-asn": "4713",
+          "cloudfront-is-smarttv-viewer": "false",
+          "x-amzn-appsync-is-vpce-request": "false",
+          "accept-encoding": "gzip, deflate, br, zstd",
+          "referer": "https://ap-northeast-3.console.aws.amazon.com/",
+          "x-amzn-remote-ip": "219.166.136.64",
+          "content-type": "application/json",
+          "sec-fetch-mode": "cors",
+          "x-amzn-trace-id": "Root=1-66a98bf9-4b47ced2031b3080588eb4af",
+          "x-amz-cf-id": "44PlD2QjAlIwObpATXw1XeerdnTYbyTTykWHQuKrssnWaG_y3TGDSw==",
+          "authorization": "eyJraWQiOiJEaWFJV3VlblBpcWVvbVBuVnVhN05VbUZyaDNGcjBjWm03ZVQxVlRwRmZ3PSIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiIyNTNhMzdkMC1jMDgxLTcwNmItYTA2ZS1hYmZjZWQwOWFiODYiLCJjb2duaXRvOmdyb3VwcyI6WyJ1c2VycyJdLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiY29nbml0bzpwcmVmZXJyZWRfcm9sZSI6ImFybjphd3M6aWFtOjo1OTAxODM3OTc3MTc6cm9sZVwvYXAtbm9ydGhlYXN0LTNfazhjMjlCNG11LXVzZXJzR3JvdXBSb2xlIiwiaXNzIjoiaHR0cHM6XC9cL2NvZ25pdG8taWRwLmFwLW5vcnRoZWFzdC0zLmFtYXpvbmF3cy5jb21cL2FwLW5vcnRoZWFzdC0zX2s4YzI5QjRtdSIsImNvZ25pdG86dXNlcm5hbWUiOiJmIiwib3JpZ2luX2p0aSI6ImE0NTA1YWU4LWJmYTItNGViMS04MThiLTcwNThlMGNlOGU5MSIsImNvZ25pdG86cm9sZXMiOlsiYXJuOmF3czppYW06OjU5MDE4Mzc5NzcxNzpyb2xlXC9hcC1ub3J0aGVhc3QtM19rOGMyOUI0bXUtdXNlcnNHcm91cFJvbGUiXSwiYXVkIjoiMmM4YzNwbW5mMHFrZjU2NG43MW8yMmMzc2MiLCJldmVudF9pZCI6IjdhYTQwYTcxLWJiYzgtNDkzYS05ZDEyLTk3MjU5YjcyZGNjMCIsInRva2VuX3VzZSI6ImlkIiwiYXV0aF90aW1lIjoxNzIyMzg3NDQzLCJuYW1lIjoiZiIsImV4cCI6MTcyMjM5MTA0MywiaWF0IjoxNzIyMzg3NDQzLCJqdGkiOiJjNjZlMTZlYi02ZmVhLTRkNTQtOGYyYy0xZjg5NzBlYTJmYTgiLCJlbWFpbCI6Imt1cm9kYS5taXRzdWhpa29Abml0dG9oY3MuanAifQ.pMJdIiN-66Di5SMH7uN1BE6CAKlW2WkXu9VMIgVYuZmz07wrWR-H3fHhpLVqGuXQSJxepJSVt486T4vHBK-bdZqXNtPSHDZF0UPIOhQxff0wf4vXR99c9DjRymPZo7IxZawO1vl20hjEtEs9mncjXAlXAlsiWyYOzoxRNcjHXuEMO8LVIt4tM6c4o6h-AGTYeEOh1Jw1WmJO15EcaZ0oGNH1lluxPhOfhvDmz3IbtNhy9vR8TOoOfzYhBuO3Kn6JZjckitBuiQ9uKTNXMvBHP3k31CJ2vQ6FX2PkR5coz6TeHzRTmlwoexNaqgIBTBFVn76Gx8aAJw5TFFjlM6IH-g",
+          "sec-fetch-dest": "empty",
+          "x-amz-user-agent": "AWS-Console-AppSync/",
+          "cloudfront-is-desktop-viewer": "true",
+          "sec-fetch-site": "cross-site",
+          "x-forwarded-port": "443"
+      },
+      "domainName": null
+  },
+  "prev": {
+      "result": {}
+  }
+}

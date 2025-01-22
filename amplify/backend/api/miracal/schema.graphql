@@ -1,0 +1,170 @@
+
+# 追加のユーザー情報
+type ExtraUserInfo @model @auth(
+  rules: [
+    {
+      allow: groups,
+      provider: userPools,
+      groupClaim: "cognito:groups",
+      groups: ["admins"],
+      operations: [create, update, delete, read]
+    },
+    {
+      allow: groups,
+      provider: userPools,
+      groupClaim: "cognito:groups",
+      groups: ["users"],
+      operations: [read]
+    }
+  ]
+) {
+  # cognitoのusername
+  id: ID!
+
+  # 補足分類
+  supplementCategory: String
+
+  # 補足
+  supplement: String
+}
+
+# 講座分類
+type CourseGroup @model @auth(
+  rules: [
+    {
+      allow: groups,
+      provider: userPools,
+      groupClaim: "cognito:groups",
+      groups: ["admins"],
+      operations: [create, update, delete, read]
+    },
+    {
+      allow: groups,
+      provider: userPools,
+      groupClaim: "cognito:groups",
+      groups: ["users"],
+      operations: [read]
+    }
+  ]
+) {
+  # id
+  id: ID!
+
+  # 名前
+  name: String!
+}
+
+# 講座
+type Course @model @auth(
+  rules: [
+    {
+      allow: groups,
+      provider: userPools,
+      groupClaim: "cognito:groups",
+      groups: ["admins"],
+      operations: [create, update, delete, read]
+    },
+    {
+      allow: groups,
+      provider: userPools,
+      groupClaim: "cognito:groups",
+      groups: ["users"],
+      operations: [read]
+    }
+  ]
+) {
+  # id
+  id: ID!
+
+  # 名前
+  name: String!
+
+  # 講座分類のid
+  groupId: String! # @index(name: "byGroup", queryField: "courseByGroup")
+}
+
+# 受講ユーザー
+type CourseUserInfo @model @auth(
+  rules: [
+    {
+      allow: groups,
+      provider: userPools,
+      groupClaim: "cognito:groups",
+      groups: ["admins"],
+      operations: [create, update, delete, read]
+    },
+    {
+      allow: groups,
+      provider: userPools,
+      groupClaim: "cognito:groups",
+      groups: ["users"],
+      operations: [read]
+    },
+    {
+      allow: private,
+      provider: iam,
+      operations: [read]
+    }
+  ]
+) {
+  id: ID!
+
+  # cognitoのusername
+  userId: ID! @index(name: "byUser", sortKeyFields: ["courseId"])
+
+  # Courseのid
+  courseId: ID! @index(name: "byCourse")
+
+  # 開始日
+  beginDate: String
+
+  # 終了日
+  endDate: String
+}
+
+# 講座のリソース
+type CourseResource @model @auth(
+  rules: [
+    {
+      allow: groups,
+      provider: userPools,
+      groupClaim: "cognito:groups",
+      groups: ["admins"],
+      operations: [create, update, delete, read]
+    },
+    {
+      allow: groups,
+      provider: userPools,
+      groupClaim: "cognito:groups",
+      groups: ["users"],
+      operations: [read]
+    }
+  ]
+) {
+  id: ID!
+
+  # Courseのid
+  courseId: ID! @index(name: "byCourse")
+
+  # リソース名
+  name: String!
+
+  # リソース番号
+  no: String!
+
+  # テキストのパス
+  textPath: String
+
+  # 問題集のパス
+  exercisePath: String
+
+  # サンプルコードのパス
+  sampleCodePath: String
+
+  # 動画のパス
+  videoPath: String
+}
+
+type Query {
+  getResourceURL(filePath: String!): String @function(name: "miracalGetResourceURL-${env}")
+}
