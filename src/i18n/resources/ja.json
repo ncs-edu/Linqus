@@ -315,6 +315,14 @@
   },
   "site.description": "Next.js勉強用サイト",
   "site.name": "MiraCal",
+  "users.ResetPasswordDialog": {
+    "cancel": "キャンセル",
+    "changePassword": "パスワード変更",
+    "description": "入力したパスワードを選択したユーザーの仮パスワードとして設定します。",
+    "password": "パスワード",
+    "resetPassword": "パスワードリセット",
+    "successMessage": "選択したユーザーのパスワードをリセットしました。"
+  },
   "users.UsersTable": {
     "action": "操作",
     "bulkEdit": "一括編集",
@@ -328,6 +336,7 @@
     "name": "氏名",
     "refresh": "更新",
     "register": "登録",
+    "resetPassword": "パスワードリセット",
     "search": "検索",
     "selectedRows": "{{count}}件選択中",
     "supplement": "補足",

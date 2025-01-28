@@ -28,11 +28,33 @@ const {
   AdminCreateUserCommand,
   AdminDeleteUserCommand,
   AdminUpdateUserAttributesCommand,
+  AdminSetUserPasswordCommand ,
 } = require('@aws-sdk/client-cognito-identity-provider');
 
 const cognitoIdentityProviderClient = new CognitoIdentityProviderClient({});
 const userPoolId = process.env.USERPOOL;
 const initialPassword = process.env.INITIAL_PASSWORD;
+
+async function setUserPassword(username, password) {
+  const input = {
+    UserPoolId: userPoolId,
+    Username: username,
+    Password: password,
+    Permanent: false,
+  };
+
+  console.log(`Attempting to set user password: ${username}`);
+
+  try {
+    await cognitoIdentityProviderClient.send(new AdminSetUserPasswordCommand(input));
+    return {
+      message: `Set user password: ${username}`,
+    };
+  } catch (err) {
+    console.log(err);
+    throw err;
+  }
+}
 
 async function updateUserAttributes(username, attributes) {
   const input = {
@@ -388,6 +410,7 @@ async function signUserOut(username) {
 }
 
 module.exports = {
+  setUserPassword,
   updateUserAttributes,
   createUser,
   deleteUser,

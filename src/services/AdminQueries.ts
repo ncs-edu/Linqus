@@ -61,6 +61,27 @@ export function useListAllUsersInGroup(groupName: AdminQueriesGroup, staleTime?:
     });
 }
 
+export async function adminSetUserPassword(user: AdminQueriesUser, password: string) {
+    const authSession = await fetchAuthSession();
+    const accessToken = authSession.tokens?.accessToken?.toString() ?? "";
+    const apiName = "AdminQueries";
+    const path = "/setUserPassword";
+    const options = {
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: accessToken,
+        },
+        body: {
+            username: user.id,
+            password: password,
+        },
+    };
+    const operation = post({ apiName, path, options });
+    const response = await operation.response;
+    const json = await response.body.json();
+    return json;
+}
+
 export async function adminUpdateUserAttributes(user: AdminQueriesUser) {
     const authSession = await fetchAuthSession();
     const accessToken = authSession.tokens?.accessToken?.toString() ?? "";

@@ -176,6 +176,7 @@
                 "cognito-idp:AdminUpdateUserAttributes",
                 "cognito-idp:AdminCreateUser",
                 "cognito-idp:AdminDeleteUser",
+                "cognito-idp:AdminSetUserPassword",
                 "cognito-idp:ListUsers",
                 "cognito-idp:ListAllUsers",
                 "cognito-idp:ListGroups"
