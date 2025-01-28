@@ -1,6 +1,7 @@
 "use client";
 
 import { FC, useMemo, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import { Box, Button, Divider, IconButton, List, ListItemButton, ListItemIcon, ListItemText, Menu, MenuItem, Toolbar, Tooltip } from "@mui/material";
@@ -9,6 +10,7 @@ import MenuIcon from "@mui/icons-material/Menu";
 import RefreshIcon from "@mui/icons-material/Refresh";
 import GroupAddIcon from "@mui/icons-material/GroupAdd";
 import AddIcon from "@mui/icons-material/Add";
+import LockResetIcon from "@mui/icons-material/LockReset";
 import { createColumnHelper } from "@tanstack/react-table";
 import MiraCalSelectCheckboxHeader from "@/components/MiraCalSelectCheckboxHeader";
 import MiraCalSelectCheckboxCell from "@/components/MiraCalSelectCheckboxCell";
@@ -22,7 +24,7 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteUserDialog from "./DeleteUserDialog";
 import BulkEditUserDialog from "./BulkEditUsersDialog";
-import Link from "next/link";
+import ResetPasswordDialog from "./ResetPasswordDialog";
 
 type MiraCalUserRow = MiraCalUser & {
     isAdminString: string,
@@ -102,6 +104,7 @@ export const UsersTable: FC<UsersTableProps> = () => {
 
     const bulkEditDialogState = useDialogStateWithData<MiraCalUser[]>();
     const deleteDialogState = useDialogStateWithData<MiraCalUser[]>();
+    const resetPasswordDialogState = useDialogStateWithData<MiraCalUser[]>();
     const selectedUsers = table.getSelectedRowModel().rows.map(x => x.original);
 
     const commonData = useCommonData();
@@ -185,6 +188,14 @@ export const UsersTable: FC<UsersTableProps> = () => {
                                         {t("bulkEdit", "一括編集")}
                                     </ListItemText>
                                 </MenuItem>
+                                <MenuItem onClick={withClose(() => resetPasswordDialogState.open(selectedUsers))}>
+                                    <ListItemIcon>
+                                        <LockResetIcon />
+                                    </ListItemIcon>
+                                    <ListItemText>
+                                        {t("resetPassword", "パスワードリセット")}
+                                    </ListItemText>
+                                </MenuItem>
                                 <MenuItem onClick={withClose(() => deleteDialogState.open(selectedUsers))}>
                                     <ListItemIcon>
                                         <DeleteIcon />
@@ -240,6 +251,7 @@ export const UsersTable: FC<UsersTableProps> = () => {
             </Box>
             <BulkEditUserDialog {...bulkEditDialogState} users={data} />
             <DeleteUserDialog {...deleteDialogState} resetRowSelection={() => table.resetRowSelection()} />
+            <ResetPasswordDialog {...resetPasswordDialogState} resetRowSelection={() => table.resetRowSelection()} />
         </Box>
     );
 };
