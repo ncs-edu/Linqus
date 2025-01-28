@@ -16,6 +16,7 @@ const bodyParser = require('body-parser');
 const awsServerlessExpressMiddleware = require('aws-serverless-express/middleware');
 
 const {
+  setUserPassword,
   updateUserAttributes,
   createUser,
   deleteUser,
@@ -74,6 +75,21 @@ const checkGroup = function (req, res, next) {
 };
 
 app.all('*', checkGroup);
+
+app.post('/setUserPassword', async (req, res, next) => {
+  if (!req.body.username || !req.body.password) {
+    const err = new Error('username and password are required');
+    err.statusCode = 400;
+    return next(err);
+  }
+
+  try {
+    const response = await setUserPassword(req.body.username, req.body.password);
+    res.status(200).json(response);
+  } catch(err) {
+    next(err);
+  }
+});
 
 app.post('/updateUserAttributes', async (req, res, next) => {
   if (!req.body.username || !req.body.attributes) {
