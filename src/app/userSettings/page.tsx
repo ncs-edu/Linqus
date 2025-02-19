@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Container, Stack, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import Link from "next/link";
 import { useUpdatedAt } from "@/hooks/ui";
 import MiraCalBreadcrumbs from "@/components/MiraCalBreadcrumbs";
@@ -22,31 +22,28 @@ function Page() {
                 <Link href="/">{t("home", "ホーム")}</Link>
                 <Typography>{t("settings", "設定")}</Typography>
             </MiraCalBreadcrumbs>
-            <Container maxWidth="sm" sx={{ py: 1 }}>
-                <Stack spacing={4}>
-                    <Typography variant="h5">{t("settings", "設定")}</Typography>
-                    {confirmingEmail ? (
-                        <ConfirmUserSettingsForm
+            <Box pt={2}>
+                {confirmingEmail ? (
+                    <ConfirmUserSettingsForm
+                        update={update_user}
+                        confirmingEmail={confirmingEmail}
+                        setConfirmingEmail={setConfirmingEmail}
+                    />
+                ) : (
+                    <>
+                        <EditUserSettingsForm
+                            key={updatedAt_user}
                             update={update_user}
                             confirmingEmail={confirmingEmail}
                             setConfirmingEmail={setConfirmingEmail}
                         />
-                    ) : (
-                        <>
-                            <EditUserSettingsForm
-                                key={updatedAt_user}
-                                update={update_user}
-                                confirmingEmail={confirmingEmail}
-                                setConfirmingEmail={setConfirmingEmail}
-                            />
-                            <ChangePasswordForm
-                                key={updatedAt_password}
-                                update={update_password}
-                            />
-                        </>
-                    )}
-                </Stack>
-            </Container>
+                        <ChangePasswordForm
+                            key={updatedAt_password}
+                            update={update_password}
+                        />
+                    </>
+                )}
+            </Box>
         </>
     );
 }

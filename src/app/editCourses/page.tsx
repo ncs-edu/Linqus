@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import Link from "next/link";
-import { Box, Card, CardContent, Toolbar, Typography } from "@mui/material";
+import { Box, Card, CardContent, Typography } from "@mui/material";
 import MiraCalBreadcrumbs from "@/components/MiraCalBreadcrumbs";
 import { useListQueries } from "./hook";
 
@@ -20,11 +20,6 @@ export default function Page() {
                 <Link href="/">{t("home", "ホーム")}</Link>
                 <Typography>{t("editCourses", "講座編集")}</Typography>
             </MiraCalBreadcrumbs>
-            <Box>
-                <Toolbar variant="dense" sx={{ pt: 2 }}>
-                    <Typography variant="h5" flexGrow={1}>{t("editCourses", "講座編集")}</Typography>
-                </Toolbar>
-            </Box>
             <Box display="flex" flexDirection="row" flexWrap="wrap" gap={2} pt={2}>
                 {groups.map(group => (
                     <Link key={group.id} href={`/editCourses/${group.id}`}>
