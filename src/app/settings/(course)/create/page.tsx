@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
-import { Box, Toolbar, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import MiraCalBreadcrumbs from "@/components/MiraCalBreadcrumbs";
 import { useUpdatedAt } from "@/hooks/ui";
 import CreateCourseForm from "./CreateCourseForm";
@@ -18,12 +18,9 @@ export default function Page() {
                 <Link href="/settings">{t("settings", "設定")}</Link>
                 <Typography>{t("createCourse", "講座作成")}</Typography>
             </MiraCalBreadcrumbs>
-            <Toolbar sx={{ pt: 2 }}>
-                <Box display="flex" flexGrow={1} gap={1}>
-                    <Typography variant="h5" flexGrow={1}>{t("createCourse", "講座作成")}</Typography>
-                </Box>
-            </Toolbar>
-            <CreateCourseForm key={updatedAt} update={update} />
+            <Box pt={2}>
+                <CreateCourseForm key={updatedAt} update={update} />
+            </Box>
         </>
     );
 }

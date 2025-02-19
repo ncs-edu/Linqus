@@ -52,7 +52,7 @@ export const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ update }) => {
     const onSubmit = useCallback((values: ChangePasswordFormValues) => mutation.mutate(values), [mutation]);
 
     return (
-        <Box>
+        <Box maxWidth="sm">
             <Typography variant="h6">{t("password", "パスワード")}</Typography>
             <Formik<ChangePasswordFormValues>
                 validationSchema={validationSchema}
