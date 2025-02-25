@@ -337,15 +337,27 @@
     "settings": "Settings",
     "systemSettings": "System Settings"
   },
+  "settings/system/DeleteSystemSettingDialog": {
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "deleteSystemSetting": "Delete System Setting",
+    "inputDelete": "Input \"delete\"",
+    "pushDeleteButton": "Input \"delete\" and push delete button to delete selected data.",
+    "systemSettingDeleted": "System Setting deleted."
+  },
   "settings/system/index": {
     "home": "Home",
     "settings": "Settings",
     "systemSettings": "System Settings"
   },
   "settings/system/SystemSettingsTable": {
+    "action": "Action",
+    "clearSelection": "Clear Selection",
     "createSystemSetting": "Create System Setting",
+    "delete": "Delete",
     "id": "ID",
     "search": "Search",
+    "selectedRows": "{{count}} selected",
     "value": "Value"
   },
   "site.description": "Next.js勉強用サイト",
