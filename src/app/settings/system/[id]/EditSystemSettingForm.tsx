@@ -45,7 +45,7 @@ export const EditSystemSettingForm: FC<EditSystemSettingFormProps> = ({ id }) =>
     const { t } = useTranslation("translation", { keyPrefix: "settings/system/[id]/EditSystemSetingForm" });
 
     const queries = useListQueries();
-    const systemSetting = useMemo(() => (queries.querySystemSettings.data ?? []).find(x => x.id === id), [queries.querySystemSettings.data]);
+    const systemSetting = useMemo(() => (queries.querySystemSettings.data ?? []).find(x => x.id === id), [queries.querySystemSettings.data, id]);
 
     const validationSchema = useMemo(() => yup.object().shape({
         id: yup.string().required().default(""),
@@ -55,7 +55,7 @@ export const EditSystemSettingForm: FC<EditSystemSettingFormProps> = ({ id }) =>
     const initialValues = useMemo(() => validationSchema.cast({
         id: systemSetting?.id ?? "",
         value: systemSetting?.value ?? "",
-    }), [validationSchema]);
+    }), [validationSchema, systemSetting]);
 
     const enqueueSnackbar = useEnqueueSnackbar();
     const queryClient = useQueryClient();
