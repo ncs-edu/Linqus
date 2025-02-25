@@ -350,14 +350,6 @@
   },
   "site.description": "Next.js勉強用サイト",
   "site.name": "MiraCal",
-  "users.ResetPasswordDialog": {
-    "cancel": "Cancel",
-    "changePassword": "Change Password",
-    "description": "Sets the entered password as a temporary password for the selected users.",
-    "password": "Password",
-    "resetPassword": "Reset Password",
-    "successMessage": "The password for the selected users has been reset."
-  },
   "users.UsersTable": {
     "action": "Action",
     "bulkEdit": "Bulk Edit",
@@ -453,6 +445,12 @@
     "registered": "Registered.",
     "supplement": "Supplement",
     "supplementCategory": "Supplement Category"
+  },
+  "users/ResetPasswordDialog": {
+    "cancel": "Cancel",
+    "description": "Resets the selected user's password to the initial password.",
+    "resetPassword": "Reset Password",
+    "successMessage": "The password for the selected users has been reset."
   },
   "userSettings.ChangePasswordForm": {
     "newPassword": "New password",

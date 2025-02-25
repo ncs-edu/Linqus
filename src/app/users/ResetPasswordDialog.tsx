@@ -1,22 +1,15 @@
 "use client";
 
-import { FC, useCallback, useMemo, useState } from "react";
+import { FC, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle } from "@mui/material";
-import { Formik } from "formik";
-import * as yup from "yup";
+import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle } from "@mui/material";
 import { useMutation } from "@tanstack/react-query";
-import MiraCalForm from "@/components/MiraCalForm";
-import MiraCalTextField from "@/components/MiraCalTextField";
 import MiraCalLinearProgressWithLabel from "@/components/MiraCalLinearProgressWithLabel";
-import MiraCalButton from "@/components/MiraCalButton";
 import { useEnqueueSnackbar } from "@/hooks/ui";
 import { MiraCalUser } from "@/types/user";
 import { adminSetUserPassword } from "@/services/AdminQueries";
-
-type FormValues = {
-    password: string,
-};
+import { useGetSystemSetting } from "@/services/graphql";
+import { initialPassword } from "@/services/SystemSettingsKey";
 
 type ResetPasswordDialogProps = {
     isOpened: boolean,
@@ -31,15 +24,8 @@ export const ResetPasswordDialog: FC<ResetPasswordDialogProps> = ({
     data,
     resetRowSelection,
 }) => {
-    const { t } = useTranslation("translation", { keyPrefix: "users.ResetPasswordDialog" });
-
-    const validationSchema = useMemo(() => yup.object().shape({
-        password: yup.string().required().min(8),
-    }), []);
-
-    const initialValues = useMemo(() => validationSchema.cast({
-        password: "",
-    }), [validationSchema]);
+    const { t } = useTranslation("translation", { keyPrefix: "users/ResetPasswordDialog" });
+    const qInitialPassword = useGetSystemSetting(initialPassword);
 
     const [totalCount, setTotalCount] = useState(1);
     const [currentCount, setCurrentCount] = useState(0);
@@ -48,12 +34,17 @@ export const ResetPasswordDialog: FC<ResetPasswordDialogProps> = ({
 
     const enqueueSnackbar = useEnqueueSnackbar();
     const mutation = useMutation({
-        async mutationFn(values: FormValues) {
+        async mutationFn() {
+            const initialPassword = qInitialPassword.data?.value;
+            if (!initialPassword) {
+                throw new Error(t("", ""));
+            }
+
             const users = data ?? [];
             setTotalCount(users.length);
             setCurrentCount(0);
             for(const user of users) {
-                await adminSetUserPassword(user, values.password);
+                await adminSetUserPassword(user, initialPassword);
                 setCurrentCount(x => x + 1);
             }
         },
@@ -79,47 +70,34 @@ export const ResetPasswordDialog: FC<ResetPasswordDialogProps> = ({
             }
         },
     });
-    const onSubmit = useCallback((values: FormValues) => mutation.mutate(values), [mutation]);
 
     return (
         <Dialog fullWidth maxWidth="sm" open={isOpened} onClose={close}>
             <DialogTitle>{t("resetPassword", "パスワードリセット")}</DialogTitle>
-            <Formik<FormValues>
-                validationSchema={validationSchema}
-                initialValues={initialValues}
-                onSubmit={onSubmit}
-            >
-                <MiraCalForm disablePadding disableGap>
-                    <DialogContent sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-                        <DialogContentText>
-                            {t("description", "入力したパスワードを選択したユーザーの仮パスワードとして設定します。")}
-                        </DialogContentText>
-                        <MiraCalTextField
-                            name="password"
-                            label={t("password", "パスワード")}
-                            type="password"
-                        />
-                        {mutation.isPending && (
-                            <MiraCalLinearProgressWithLabel value={progressValue} label={progressLabel} />
-                        )}
-                    </DialogContent>
-                    <DialogActions sx={{ p: 3, pt: 0 }}>
-                        <MiraCalButton
-                            variant="contained"
-                            type="submit"
-                            disabled={mutation.isPending}
-                        >
-                            {t("changePassword", "パスワード変更")}
-                        </MiraCalButton>
-                        <MiraCalButton
-                            variant="contained"
-                            onClick={close}
-                        >
-                            {t("cancel", "キャンセル")}
-                        </MiraCalButton>
-                    </DialogActions>
-                </MiraCalForm>
-            </Formik>
+            <DialogContent sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+                <DialogContentText>
+                    {t("description", "選択したユーザーのパスワードを初期パスワードにリセットします。")}
+                </DialogContentText>
+                {mutation.isPending && (
+                    <MiraCalLinearProgressWithLabel value={progressValue} label={progressLabel} />
+                )}
+            </DialogContent>
+            <DialogActions sx={{ p: 3, pt: 0 }}>
+                <Button
+                    variant="contained"
+                    onClick={() => mutation.mutate()}
+                    disabled={mutation.isPending}
+                >
+                    {t("resetPassword", "パスワードリセット")}
+                </Button>
+                <Button
+                    variant="contained"
+                    onClick={close}
+                >
+                    {t("cancel", "キャンセル")}
+                </Button>
+            </DialogActions>
+
         </Dialog>
     )
 };
