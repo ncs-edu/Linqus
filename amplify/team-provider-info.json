@@ -19,7 +19,7 @@
       "function": {
         "AdminQueriesa217cd4d": {
           "deploymentBucketName": "amplify-miracal-dev-145007-deployment",
-          "s3Key": "amplify-builds/AdminQueriesa217cd4d-673849756765694e6934-build.zip"
+          "s3Key": "amplify-builds/AdminQueriesa217cd4d-524f332b576e7066316d-build.zip"
         },
         "miracalGetResourceURL": {
           "deploymentBucketName": "amplify-miracal-dev-145007-deployment",

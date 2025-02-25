@@ -305,3 +305,37 @@ export const courseResourcesByCourseId = /* GraphQL */ `query CourseResourcesByC
   APITypes.CourseResourcesByCourseIdQueryVariables,
   APITypes.CourseResourcesByCourseIdQuery
 >;
+export const getSystemSetting = /* GraphQL */ `query GetSystemSetting($id: ID!) {
+  getSystemSetting(id: $id) {
+    id
+    value
+    createdAt
+    updatedAt
+    __typename
+  }
+}
+` as GeneratedQuery<
+  APITypes.GetSystemSettingQueryVariables,
+  APITypes.GetSystemSettingQuery
+>;
+export const listSystemSettings = /* GraphQL */ `query ListSystemSettings(
+  $filter: ModelSystemSettingFilterInput
+  $limit: Int
+  $nextToken: String
+) {
+  listSystemSettings(filter: $filter, limit: $limit, nextToken: $nextToken) {
+    items {
+      id
+      value
+      createdAt
+      updatedAt
+      __typename
+    }
+    nextToken
+    __typename
+  }
+}
+` as GeneratedQuery<
+  APITypes.ListSystemSettingsQueryVariables,
+  APITypes.ListSystemSettingsQuery
+>;

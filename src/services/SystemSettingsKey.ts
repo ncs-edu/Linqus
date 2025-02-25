@@ -1,0 +1,2 @@
+
+export const initialPassword = "initialPassword";

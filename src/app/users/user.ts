@@ -25,9 +25,9 @@ async function graphqlCreateExtraUserInfo(input: CreateExtraUserInfoInput) {
     return result.data?.createExtraUserInfo;
 }
 
-export async function createMiraCalUser(user: MiraCalUser) {
+export async function createMiraCalUser(user: MiraCalUser, initialPassword: string) {
     // cognitoユーザー作成
-    await createUser(user);
+    await createUser(user, initialPassword);
 
     try {
         // cognitoのグループに追加

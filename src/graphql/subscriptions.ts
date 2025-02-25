@@ -260,3 +260,48 @@ export const onDeleteCourseResource = /* GraphQL */ `subscription OnDeleteCourse
   APITypes.OnDeleteCourseResourceSubscriptionVariables,
   APITypes.OnDeleteCourseResourceSubscription
 >;
+export const onCreateSystemSetting = /* GraphQL */ `subscription OnCreateSystemSetting(
+  $filter: ModelSubscriptionSystemSettingFilterInput
+) {
+  onCreateSystemSetting(filter: $filter) {
+    id
+    value
+    createdAt
+    updatedAt
+    __typename
+  }
+}
+` as GeneratedSubscription<
+  APITypes.OnCreateSystemSettingSubscriptionVariables,
+  APITypes.OnCreateSystemSettingSubscription
+>;
+export const onUpdateSystemSetting = /* GraphQL */ `subscription OnUpdateSystemSetting(
+  $filter: ModelSubscriptionSystemSettingFilterInput
+) {
+  onUpdateSystemSetting(filter: $filter) {
+    id
+    value
+    createdAt
+    updatedAt
+    __typename
+  }
+}
+` as GeneratedSubscription<
+  APITypes.OnUpdateSystemSettingSubscriptionVariables,
+  APITypes.OnUpdateSystemSettingSubscription
+>;
+export const onDeleteSystemSetting = /* GraphQL */ `subscription OnDeleteSystemSetting(
+  $filter: ModelSubscriptionSystemSettingFilterInput
+) {
+  onDeleteSystemSetting(filter: $filter) {
+    id
+    value
+    createdAt
+    updatedAt
+    __typename
+  }
+}
+` as GeneratedSubscription<
+  APITypes.OnDeleteSystemSettingSubscriptionVariables,
+  APITypes.OnDeleteSystemSettingSubscription
+>;

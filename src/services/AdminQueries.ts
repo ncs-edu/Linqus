@@ -123,7 +123,7 @@ export async function adminUpdateUserAttributes(user: AdminQueriesUser) {
  * Cognitoのユーザーを追加する。
  * 既に存在するユーザーと同じIDで追加しようとするとエラー。
  */
-export async function createUser(user: AdminQueriesUser) {
+export async function createUser(user: AdminQueriesUser, initialPassword: string) {
     const authSession = await fetchAuthSession();
     const accessToken = authSession.tokens?.accessToken?.toString() ?? "";
     const apiName = "AdminQueries";
@@ -153,6 +153,7 @@ export async function createUser(user: AdminQueriesUser) {
             ],
             // SUPPRESSで初回ログイン用パスワードのお知らせメールが送信されなくなる
             messageAction: "SUPPRESS",
+            initialPassword: initialPassword,
         },
     };
     const operation = post({ apiName, path, options });

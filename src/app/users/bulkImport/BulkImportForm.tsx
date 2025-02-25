@@ -12,6 +12,8 @@ import MiraCalFormAction from "@/components/MiraCalFormAction";
 import MiraCalButton from "@/components/MiraCalButton";
 import MiraCalCsvField from "@/components/MiraCalCsvField";
 import MiraCalLinearProgressWithLabel from "@/components/MiraCalLinearProgressWithLabel";
+import { useGetSystemSetting } from "@/services/graphql";
+import { initialPassword } from "@/services/SystemSettingsKey";
 import { MiraCalUser } from "@/types/user";
 import PreviewTable from "./PreviewTable";
 import { useMiraCalUsersContext } from "../hook";
@@ -28,6 +30,7 @@ type BulkImportFormProps = {
 
 export const BulkImportForm: FC<BulkImportFormProps> = ({ update }) => {
     const { t } = useTranslation("translation", { keyPrefix: "users/bulkImport/BulkImportForm" });
+    const qinitialPassword = useGetSystemSetting(initialPassword);
 
     const [inputErrors, setInputErrors] = useState<string[]>([]);
 
@@ -52,6 +55,11 @@ export const BulkImportForm: FC<BulkImportFormProps> = ({ update }) => {
     const mutation = useMutation({
         async mutationFn(values: FormValues) {
             const users = getMiraCalUsersFromCsv(values.csv);
+
+            const initialPassword = qinitialPassword.data?.value;
+            if (!initialPassword) {
+                throw new Error(t("notSetInitialPassword", "初期パスワードが設定されていません。"));
+            }
 
             // 入力チェック
             const errors: string[] = [];
@@ -94,7 +102,7 @@ export const BulkImportForm: FC<BulkImportFormProps> = ({ update }) => {
             setCurrentCount(0);
             const createdUsers: MiraCalUser[] = [];
             for(const user of users) {
-                createdUsers.push(await createMiraCalUser(user));
+                createdUsers.push(await createMiraCalUser(user, initialPassword));
                 setCurrentCount(x => x + 1);
             }
             return createdUsers;
@@ -153,7 +161,7 @@ export const BulkImportForm: FC<BulkImportFormProps> = ({ update }) => {
                     <MiraCalButton
                         variant="contained"
                         type="submit"
-                        disabled={mutation.isPending}
+                        disabled={mutation.isPending || !qinitialPassword.isFetched}
                     >
                         {t("import", "取込")}
                     </MiraCalButton>

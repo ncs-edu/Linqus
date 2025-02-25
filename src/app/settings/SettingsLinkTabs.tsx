@@ -19,6 +19,10 @@ export default function SettingsLinkTabs() {
                     value="/settings/courseGroup"
                     label={t("courseGroup", "講座分類")}
                 />
+                <LinkTab
+                    value="/settings/system"
+                    label={t("systemSetting", "システム設定")}
+                />
             </LinkTabs>
         </Box>
     );
