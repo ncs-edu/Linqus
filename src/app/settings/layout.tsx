@@ -1,6 +1,6 @@
 "use client";
 
-import { useListAllCourseGroups, useListAllCourses } from "@/services/graphql";
+import { useListAllCourseGroups, useListAllCourses, useListAllSystemSettings } from "@/services/graphql";
 import { ListQueries, ListQueriesContext } from "./hook";
 
 export default function Layout({
@@ -11,6 +11,7 @@ export default function Layout({
     const queries: ListQueries = {
         queryCourseGroups: useListAllCourseGroups(),
         queryCourses: useListAllCourses(),
+        querySystemSettings: useListAllSystemSettings(),
     };
     return (
         <ListQueriesContext.Provider value={queries}>

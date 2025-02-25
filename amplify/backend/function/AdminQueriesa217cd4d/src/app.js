@@ -107,14 +107,14 @@ app.post('/updateUserAttributes', async (req, res, next) => {
 });
 
 app.post('/createUser', async (req, res, next) => {
-  if (!req.body.username || !req.body.attributes) {
-    const err = new Error('username and attributes are required');
+  if (!req.body.username || !req.body.attributes || !req.body.initialPassword) {
+    const err = new Error('username attributes and initialPassword are required');
     err.statusCode = 400;
     return next(err);
   }
 
   try {
-    const response = await createUser(req.body.username, req.body.attributes, req.body.messageAction);
+    const response = await createUser(req.body.username, req.body.attributes, req.body.messageAction, req.body.initialPassword);
     res.status(200).json(response);
   } catch (err) {
     next(err);

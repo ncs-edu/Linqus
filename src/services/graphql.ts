@@ -2,8 +2,8 @@
 
 import { GraphQLResult, graphqlOperation } from "@aws-amplify/api-graphql";
 import { useQuery } from "@tanstack/react-query";
-import { Course, CourseGroup, CourseResource, CourseResourcesByCourseIdQuery, CourseResourcesByCourseIdQueryVariables, CourseUserInfo, CourseUserInfosByCourseIdQuery, CourseUserInfosByCourseIdQueryVariables, CourseUserInfosByUserIdAndCourseIdQuery, CourseUserInfosByUserIdAndCourseIdQueryVariables, DeleteCourseResourceInput, DeleteCourseResourceMutation, DeleteCourseResourceMutationVariables, DeleteCourseUserInfoInput, DeleteCourseUserInfoMutation, DeleteCourseUserInfoMutationVariables, ExtraUserInfo, GetResourceURLQuery, GetResourceURLQueryVariables, ListCourseGroupsQuery, ListCourseGroupsQueryVariables, ListCoursesQuery, ListCoursesQueryVariables, ListExtraUserInfosQuery, ListExtraUserInfosQueryVariables, UpdateExtraUserInfoInput, UpdateExtraUserInfoMutation, UpdateExtraUserInfoMutationVariables } from "@/API";
-import { courseResourcesByCourseId, courseUserInfosByCourseId, courseUserInfosByUserIdAndCourseId, getResourceURL, listCourseGroups, listCourses, listExtraUserInfos } from "@/graphql/queries";
+import { Course, CourseGroup, CourseResource, CourseResourcesByCourseIdQuery, CourseResourcesByCourseIdQueryVariables, CourseUserInfo, CourseUserInfosByCourseIdQuery, CourseUserInfosByCourseIdQueryVariables, CourseUserInfosByUserIdAndCourseIdQuery, CourseUserInfosByUserIdAndCourseIdQueryVariables, DeleteCourseResourceInput, DeleteCourseResourceMutation, DeleteCourseResourceMutationVariables, DeleteCourseUserInfoInput, DeleteCourseUserInfoMutation, DeleteCourseUserInfoMutationVariables, ExtraUserInfo, GetResourceURLQuery, GetResourceURLQueryVariables, GetSystemSettingQuery, GetSystemSettingQueryVariables, ListCourseGroupsQuery, ListCourseGroupsQueryVariables, ListCoursesQuery, ListCoursesQueryVariables, ListExtraUserInfosQuery, ListExtraUserInfosQueryVariables, ListSystemSettingsQuery, ListSystemSettingsQueryVariables, SystemSetting, UpdateExtraUserInfoInput, UpdateExtraUserInfoMutation, UpdateExtraUserInfoMutationVariables } from "@/API";
+import { courseResourcesByCourseId, courseUserInfosByCourseId, courseUserInfosByUserIdAndCourseId, getResourceURL, getSystemSetting, listCourseGroups, listCourses, listExtraUserInfos, listSystemSettings } from "@/graphql/queries";
 import { client } from "@/components/APIClientProvider";
 import { deleteCourseResource, deleteCourseUserInfo, updateExtraUserInfo } from "@/graphql/mutations";
 import { NextToken } from "@/types/graphql";
@@ -52,6 +52,61 @@ export function useListAllExtraUserInfos(staleTime?: number) {
     return useQuery({
         queryKey: queryKeys.graphqlListAllExtraUserInfos,
         queryFn: graphqlListAllExtraUserInfos,
+        ...(!!staleTime && {staleTime }),
+    });
+}
+
+async function graphqlListAllSystemSettings() {
+    const systemSettings: SystemSetting[] = [];
+
+    let nextToken: NextToken = undefined;
+    do {
+        const result = await client.graphql(
+            graphqlOperation(
+                listSystemSettings,
+                {
+                    nextToken
+                } as ListSystemSettingsQueryVariables
+            )
+        ) as GraphQLResult<ListSystemSettingsQuery>;
+        if (result.errors) { throw new Error(JSON.stringify(result.errors)); }
+        for(const item of result.data.listSystemSettings?.items ?? []) {
+            if (item) {
+                systemSettings.push(item);
+            }
+        }
+        nextToken = result.data.listSystemSettings?.nextToken;
+    } while(nextToken);
+
+    return systemSettings;
+}
+
+export function useListAllSystemSettings(staleTime?: number) {
+    return useQuery({
+        queryKey: queryKeys.graphqlListAllSystemSettings,
+        queryFn: graphqlListAllSystemSettings,
+        ...(!!staleTime && {staleTime }),
+    });
+}
+
+async function graphqlGetSystemSetting(id: string) {
+    const result = await client.graphql(
+        graphqlOperation(
+            getSystemSetting,
+            {
+                id,
+            } as GetSystemSettingQueryVariables
+        )
+    ) as GraphQLResult<GetSystemSettingQuery>;
+    if (result.errors) { throw new Error(JSON.stringify(result.errors)); }
+    if (!result.data.getSystemSetting) { throw new Error("Failed to get SystemSetting"); }
+    return result.data.getSystemSetting;
+}
+
+export function useGetSystemSetting(id: string, staleTime?: number) {
+    return useQuery({
+        queryKey: queryKeys.graphqlGetSystemSetting(id),
+        async queryFn() { return await graphqlGetSystemSetting(id); },
         ...(!!staleTime && {staleTime }),
     });
 }

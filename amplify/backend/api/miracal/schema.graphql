@@ -165,6 +165,23 @@ type CourseResource @model @auth(
   videoPath: String
 }
 
+# システム設定
+type SystemSetting @model @auth(
+  rules: [
+    {
+      allow: groups,
+      provider: userPools,
+      groupClaim: "cognito:groups",
+      groups: ["admins"],
+      operations: [create, update, delete, read]
+    }
+  ]
+) {
+  id: ID!
+
+  value: String!
+}
+
 type Query {
   getResourceURL(filePath: String!): String @function(name: "miracalGetResourceURL-${env}")
 }

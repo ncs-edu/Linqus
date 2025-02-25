@@ -311,18 +311,57 @@
   },
   "settings/SettingsLinkTabs": {
     "course": "Course",
-    "courseGroup": "Course Group"
+    "courseGroup": "Course Group",
+    "systemSetting": "System Setting"
+  },
+  "settings/system/[id]/EditSystemSetingForm": {
+    "id": "ID",
+    "save": "Save",
+    "saved": "Saved.",
+    "value": "Value"
+  },
+  "settings/system/[id]/index": {
+    "home": "Home",
+    "settings": "Settings",
+    "systemSettings": "System Settings"
+  },
+  "settings/system/create/CreateSystemSettingForm": {
+    "createSystemSetting": "Create System Setting",
+    "id": "ID",
+    "systemSettingCreated": "System Setting created.",
+    "value": "Value"
+  },
+  "settings/system/create/index": {
+    "createSystemSetting": "Create System Setting",
+    "home": "Home",
+    "settings": "Settings",
+    "systemSettings": "System Settings"
+  },
+  "settings/system/DeleteSystemSettingDialog": {
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "deleteSystemSetting": "Delete System Setting",
+    "inputDelete": "Input \"delete\"",
+    "pushDeleteButton": "Input \"delete\" and push delete button to delete selected data.",
+    "systemSettingDeleted": "System Setting deleted."
+  },
+  "settings/system/index": {
+    "home": "Home",
+    "settings": "Settings",
+    "systemSettings": "System Settings"
+  },
+  "settings/system/SystemSettingsTable": {
+    "action": "Action",
+    "clearSelection": "Clear Selection",
+    "createSystemSetting": "Create System Setting",
+    "delete": "Delete",
+    "id": "ID",
+    "search": "Search",
+    "selectedRows": "{{count}} selected",
+    "value": "Value"
   },
   "site.description": "Next.js勉強用サイト",
   "site.name": "MiraCal",
-  "users.ResetPasswordDialog": {
-    "cancel": "Cancel",
-    "changePassword": "Change Password",
-    "description": "Sets the entered password as a temporary password for the selected users.",
-    "password": "Password",
-    "resetPassword": "Reset Password",
-    "successMessage": "The password for the selected users has been reset."
-  },
   "users.UsersTable": {
     "action": "Action",
     "bulkEdit": "Bulk Edit",
@@ -380,7 +419,8 @@
     "errorNoValidData": "No valid data.",
     "import": "Import",
     "imported": "Imported.",
-    "inputError": "Input data has errors."
+    "inputError": "Input data has errors.",
+    "notSetInitialPassword": "Initial password is not set."
   },
   "users/bulkImport/PreviewTable": {
     "email": "Mail Address",
@@ -413,10 +453,18 @@
     "email": "Mail Address",
     "id": "ID",
     "name": "Name",
+    "notSetInitialPassword": "Initial password is not set.",
     "register": "Register",
     "registered": "Registered.",
     "supplement": "Supplement",
     "supplementCategory": "Supplement Category"
+  },
+  "users/ResetPasswordDialog": {
+    "cancel": "Cancel",
+    "description": "Resets the selected user's password to the initial password.",
+    "notSetInitialPassword": "Initial password is not set.",
+    "resetPassword": "Reset Password",
+    "successMessage": "The password for the selected users has been reset."
   },
   "userSettings.ChangePasswordForm": {
     "newPassword": "New password",

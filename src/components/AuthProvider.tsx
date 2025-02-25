@@ -112,6 +112,11 @@ const components = {
             </View>
         );
     },
+    SignIn: {
+        Footer() {
+            return <View></View>
+        },
+    },
 };
 
 export const AuthProvider: FC<PropsWithChildren> = ({ children }) => {

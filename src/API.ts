@@ -14,6 +14,8 @@ export type ModelExtraUserInfoConditionInput = {
   and?: Array< ModelExtraUserInfoConditionInput | null > | null,
   or?: Array< ModelExtraUserInfoConditionInput | null > | null,
   not?: ModelExtraUserInfoConditionInput | null,
+  createdAt?: ModelStringInput | null,
+  updatedAt?: ModelStringInput | null,
 };
 
 export type ModelStringInput = {
@@ -85,6 +87,8 @@ export type ModelCourseGroupConditionInput = {
   and?: Array< ModelCourseGroupConditionInput | null > | null,
   or?: Array< ModelCourseGroupConditionInput | null > | null,
   not?: ModelCourseGroupConditionInput | null,
+  createdAt?: ModelStringInput | null,
+  updatedAt?: ModelStringInput | null,
 };
 
 export type CourseGroup = {
@@ -116,6 +120,8 @@ export type ModelCourseConditionInput = {
   and?: Array< ModelCourseConditionInput | null > | null,
   or?: Array< ModelCourseConditionInput | null > | null,
   not?: ModelCourseConditionInput | null,
+  createdAt?: ModelStringInput | null,
+  updatedAt?: ModelStringInput | null,
 };
 
 export type Course = {
@@ -153,6 +159,8 @@ export type ModelCourseUserInfoConditionInput = {
   and?: Array< ModelCourseUserInfoConditionInput | null > | null,
   or?: Array< ModelCourseUserInfoConditionInput | null > | null,
   not?: ModelCourseUserInfoConditionInput | null,
+  createdAt?: ModelStringInput | null,
+  updatedAt?: ModelStringInput | null,
 };
 
 export type ModelIDInput = {
@@ -216,6 +224,8 @@ export type ModelCourseResourceConditionInput = {
   and?: Array< ModelCourseResourceConditionInput | null > | null,
   or?: Array< ModelCourseResourceConditionInput | null > | null,
   not?: ModelCourseResourceConditionInput | null,
+  createdAt?: ModelStringInput | null,
+  updatedAt?: ModelStringInput | null,
 };
 
 export type CourseResource = {
@@ -247,10 +257,43 @@ export type DeleteCourseResourceInput = {
   id: string,
 };
 
+export type CreateSystemSettingInput = {
+  id?: string | null,
+  value: string,
+};
+
+export type ModelSystemSettingConditionInput = {
+  value?: ModelStringInput | null,
+  and?: Array< ModelSystemSettingConditionInput | null > | null,
+  or?: Array< ModelSystemSettingConditionInput | null > | null,
+  not?: ModelSystemSettingConditionInput | null,
+  createdAt?: ModelStringInput | null,
+  updatedAt?: ModelStringInput | null,
+};
+
+export type SystemSetting = {
+  __typename: "SystemSetting",
+  id: string,
+  value: string,
+  createdAt: string,
+  updatedAt: string,
+};
+
+export type UpdateSystemSettingInput = {
+  id: string,
+  value?: string | null,
+};
+
+export type DeleteSystemSettingInput = {
+  id: string,
+};
+
 export type ModelExtraUserInfoFilterInput = {
   id?: ModelIDInput | null,
   supplementCategory?: ModelStringInput | null,
   supplement?: ModelStringInput | null,
+  createdAt?: ModelStringInput | null,
+  updatedAt?: ModelStringInput | null,
   and?: Array< ModelExtraUserInfoFilterInput | null > | null,
   or?: Array< ModelExtraUserInfoFilterInput | null > | null,
   not?: ModelExtraUserInfoFilterInput | null,
@@ -265,6 +308,8 @@ export type ModelExtraUserInfoConnection = {
 export type ModelCourseGroupFilterInput = {
   id?: ModelIDInput | null,
   name?: ModelStringInput | null,
+  createdAt?: ModelStringInput | null,
+  updatedAt?: ModelStringInput | null,
   and?: Array< ModelCourseGroupFilterInput | null > | null,
   or?: Array< ModelCourseGroupFilterInput | null > | null,
   not?: ModelCourseGroupFilterInput | null,
@@ -280,6 +325,8 @@ export type ModelCourseFilterInput = {
   id?: ModelIDInput | null,
   name?: ModelStringInput | null,
   groupId?: ModelStringInput | null,
+  createdAt?: ModelStringInput | null,
+  updatedAt?: ModelStringInput | null,
   and?: Array< ModelCourseFilterInput | null > | null,
   or?: Array< ModelCourseFilterInput | null > | null,
   not?: ModelCourseFilterInput | null,
@@ -297,6 +344,8 @@ export type ModelCourseUserInfoFilterInput = {
   courseId?: ModelIDInput | null,
   beginDate?: ModelStringInput | null,
   endDate?: ModelStringInput | null,
+  createdAt?: ModelStringInput | null,
+  updatedAt?: ModelStringInput | null,
   and?: Array< ModelCourseUserInfoFilterInput | null > | null,
   or?: Array< ModelCourseUserInfoFilterInput | null > | null,
   not?: ModelCourseUserInfoFilterInput | null,
@@ -333,6 +382,8 @@ export type ModelCourseResourceFilterInput = {
   exercisePath?: ModelStringInput | null,
   sampleCodePath?: ModelStringInput | null,
   videoPath?: ModelStringInput | null,
+  createdAt?: ModelStringInput | null,
+  updatedAt?: ModelStringInput | null,
   and?: Array< ModelCourseResourceFilterInput | null > | null,
   or?: Array< ModelCourseResourceFilterInput | null > | null,
   not?: ModelCourseResourceFilterInput | null,
@@ -344,10 +395,28 @@ export type ModelCourseResourceConnection = {
   nextToken?: string | null,
 };
 
+export type ModelSystemSettingFilterInput = {
+  id?: ModelIDInput | null,
+  value?: ModelStringInput | null,
+  createdAt?: ModelStringInput | null,
+  updatedAt?: ModelStringInput | null,
+  and?: Array< ModelSystemSettingFilterInput | null > | null,
+  or?: Array< ModelSystemSettingFilterInput | null > | null,
+  not?: ModelSystemSettingFilterInput | null,
+};
+
+export type ModelSystemSettingConnection = {
+  __typename: "ModelSystemSettingConnection",
+  items:  Array<SystemSetting | null >,
+  nextToken?: string | null,
+};
+
 export type ModelSubscriptionExtraUserInfoFilterInput = {
   id?: ModelSubscriptionIDInput | null,
   supplementCategory?: ModelSubscriptionStringInput | null,
   supplement?: ModelSubscriptionStringInput | null,
+  createdAt?: ModelSubscriptionStringInput | null,
+  updatedAt?: ModelSubscriptionStringInput | null,
   and?: Array< ModelSubscriptionExtraUserInfoFilterInput | null > | null,
   or?: Array< ModelSubscriptionExtraUserInfoFilterInput | null > | null,
 };
@@ -385,6 +454,8 @@ export type ModelSubscriptionStringInput = {
 export type ModelSubscriptionCourseGroupFilterInput = {
   id?: ModelSubscriptionIDInput | null,
   name?: ModelSubscriptionStringInput | null,
+  createdAt?: ModelSubscriptionStringInput | null,
+  updatedAt?: ModelSubscriptionStringInput | null,
   and?: Array< ModelSubscriptionCourseGroupFilterInput | null > | null,
   or?: Array< ModelSubscriptionCourseGroupFilterInput | null > | null,
 };
@@ -393,6 +464,8 @@ export type ModelSubscriptionCourseFilterInput = {
   id?: ModelSubscriptionIDInput | null,
   name?: ModelSubscriptionStringInput | null,
   groupId?: ModelSubscriptionStringInput | null,
+  createdAt?: ModelSubscriptionStringInput | null,
+  updatedAt?: ModelSubscriptionStringInput | null,
   and?: Array< ModelSubscriptionCourseFilterInput | null > | null,
   or?: Array< ModelSubscriptionCourseFilterInput | null > | null,
 };
@@ -403,6 +476,8 @@ export type ModelSubscriptionCourseUserInfoFilterInput = {
   courseId?: ModelSubscriptionIDInput | null,
   beginDate?: ModelSubscriptionStringInput | null,
   endDate?: ModelSubscriptionStringInput | null,
+  createdAt?: ModelSubscriptionStringInput | null,
+  updatedAt?: ModelSubscriptionStringInput | null,
   and?: Array< ModelSubscriptionCourseUserInfoFilterInput | null > | null,
   or?: Array< ModelSubscriptionCourseUserInfoFilterInput | null > | null,
 };
@@ -416,8 +491,19 @@ export type ModelSubscriptionCourseResourceFilterInput = {
   exercisePath?: ModelSubscriptionStringInput | null,
   sampleCodePath?: ModelSubscriptionStringInput | null,
   videoPath?: ModelSubscriptionStringInput | null,
+  createdAt?: ModelSubscriptionStringInput | null,
+  updatedAt?: ModelSubscriptionStringInput | null,
   and?: Array< ModelSubscriptionCourseResourceFilterInput | null > | null,
   or?: Array< ModelSubscriptionCourseResourceFilterInput | null > | null,
+};
+
+export type ModelSubscriptionSystemSettingFilterInput = {
+  id?: ModelSubscriptionIDInput | null,
+  value?: ModelSubscriptionStringInput | null,
+  createdAt?: ModelSubscriptionStringInput | null,
+  updatedAt?: ModelSubscriptionStringInput | null,
+  and?: Array< ModelSubscriptionSystemSettingFilterInput | null > | null,
+  or?: Array< ModelSubscriptionSystemSettingFilterInput | null > | null,
 };
 
 export type CreateExtraUserInfoMutationVariables = {
@@ -673,6 +759,51 @@ export type DeleteCourseResourceMutation = {
     exercisePath?: string | null,
     sampleCodePath?: string | null,
     videoPath?: string | null,
+    createdAt: string,
+    updatedAt: string,
+  } | null,
+};
+
+export type CreateSystemSettingMutationVariables = {
+  input: CreateSystemSettingInput,
+  condition?: ModelSystemSettingConditionInput | null,
+};
+
+export type CreateSystemSettingMutation = {
+  createSystemSetting?:  {
+    __typename: "SystemSetting",
+    id: string,
+    value: string,
+    createdAt: string,
+    updatedAt: string,
+  } | null,
+};
+
+export type UpdateSystemSettingMutationVariables = {
+  input: UpdateSystemSettingInput,
+  condition?: ModelSystemSettingConditionInput | null,
+};
+
+export type UpdateSystemSettingMutation = {
+  updateSystemSetting?:  {
+    __typename: "SystemSetting",
+    id: string,
+    value: string,
+    createdAt: string,
+    updatedAt: string,
+  } | null,
+};
+
+export type DeleteSystemSettingMutationVariables = {
+  input: DeleteSystemSettingInput,
+  condition?: ModelSystemSettingConditionInput | null,
+};
+
+export type DeleteSystemSettingMutation = {
+  deleteSystemSetting?:  {
+    __typename: "SystemSetting",
+    id: string,
+    value: string,
     createdAt: string,
     updatedAt: string,
   } | null,
@@ -957,6 +1088,40 @@ export type CourseResourcesByCourseIdQuery = {
   } | null,
 };
 
+export type GetSystemSettingQueryVariables = {
+  id: string,
+};
+
+export type GetSystemSettingQuery = {
+  getSystemSetting?:  {
+    __typename: "SystemSetting",
+    id: string,
+    value: string,
+    createdAt: string,
+    updatedAt: string,
+  } | null,
+};
+
+export type ListSystemSettingsQueryVariables = {
+  filter?: ModelSystemSettingFilterInput | null,
+  limit?: number | null,
+  nextToken?: string | null,
+};
+
+export type ListSystemSettingsQuery = {
+  listSystemSettings?:  {
+    __typename: "ModelSystemSettingConnection",
+    items:  Array< {
+      __typename: "SystemSetting",
+      id: string,
+      value: string,
+      createdAt: string,
+      updatedAt: string,
+    } | null >,
+    nextToken?: string | null,
+  } | null,
+};
+
 export type OnCreateExtraUserInfoSubscriptionVariables = {
   filter?: ModelSubscriptionExtraUserInfoFilterInput | null,
 };
@@ -1195,6 +1360,48 @@ export type OnDeleteCourseResourceSubscription = {
     exercisePath?: string | null,
     sampleCodePath?: string | null,
     videoPath?: string | null,
+    createdAt: string,
+    updatedAt: string,
+  } | null,
+};
+
+export type OnCreateSystemSettingSubscriptionVariables = {
+  filter?: ModelSubscriptionSystemSettingFilterInput | null,
+};
+
+export type OnCreateSystemSettingSubscription = {
+  onCreateSystemSetting?:  {
+    __typename: "SystemSetting",
+    id: string,
+    value: string,
+    createdAt: string,
+    updatedAt: string,
+  } | null,
+};
+
+export type OnUpdateSystemSettingSubscriptionVariables = {
+  filter?: ModelSubscriptionSystemSettingFilterInput | null,
+};
+
+export type OnUpdateSystemSettingSubscription = {
+  onUpdateSystemSetting?:  {
+    __typename: "SystemSetting",
+    id: string,
+    value: string,
+    createdAt: string,
+    updatedAt: string,
+  } | null,
+};
+
+export type OnDeleteSystemSettingSubscriptionVariables = {
+  filter?: ModelSubscriptionSystemSettingFilterInput | null,
+};
+
+export type OnDeleteSystemSettingSubscription = {
+  onDeleteSystemSetting?:  {
+    __typename: "SystemSetting",
+    id: string,
+    value: string,
     createdAt: string,
     updatedAt: string,
   } | null,
