@@ -113,6 +113,7 @@ export const EditUserSettingsForm: FC<EditUserSettingsFormProps> = ({ confirming
                         name="email"
                         label={t("email", "メールアドレス")}
                         type="email"
+                        disabled={true}
                     />
                     <MiraCalTextField
                         name="name"
