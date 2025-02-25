@@ -2,15 +2,17 @@
 
 import { createContext, useContext, useMemo } from "react";
 import { UseQueryResult } from "@tanstack/react-query";
-import { Course, CourseGroup } from "@/API";
+import { Course, CourseGroup, SystemSetting } from "@/API";
 
 export type ListQueries = {
     queryCourseGroups: UseQueryResult<CourseGroup[], Error>,
     queryCourses: UseQueryResult<Course[], Error>,
+    querySystemSettings: UseQueryResult<SystemSetting[], Error>,
 };
 const defaultValue: ListQueries = {
     queryCourseGroups: {} as UseQueryResult<CourseGroup[], Error>,
     queryCourses: {} as UseQueryResult<Course[], Error>,
+    querySystemSettings: {} as UseQueryResult<SystemSetting[], Error>,
 };
 export const ListQueriesContext = createContext<ListQueries>(defaultValue);
 export const useListQueries = () => useContext(ListQueriesContext);

@@ -311,7 +311,42 @@
   },
   "settings/SettingsLinkTabs": {
     "course": "Course",
-    "courseGroup": "Course Group"
+    "courseGroup": "Course Group",
+    "systemSetting": "System Setting"
+  },
+  "settings/system/[id]/EditSystemSetingForm": {
+    "id": "ID",
+    "save": "Save",
+    "saved": "Saved.",
+    "value": "Value"
+  },
+  "settings/system/[id]/index": {
+    "home": "Home",
+    "settings": "Settings",
+    "systemSettings": "System Settings"
+  },
+  "settings/system/create/CreateSystemSettingForm": {
+    "createSystemSetting": "Create System Setting",
+    "id": "ID",
+    "systemSettingCreated": "System Setting created.",
+    "value": "Value"
+  },
+  "settings/system/create/index": {
+    "createSystemSetting": "Create System Setting",
+    "home": "Home",
+    "settings": "Settings",
+    "systemSettings": "System Settings"
+  },
+  "settings/system/index": {
+    "home": "Home",
+    "settings": "Settings",
+    "systemSettings": "System Settings"
+  },
+  "settings/system/SystemSettingsTable": {
+    "createSystemSetting": "Create System Setting",
+    "id": "ID",
+    "search": "Search",
+    "value": "Value"
   },
   "site.description": "Next.js勉強用サイト",
   "site.name": "MiraCal",

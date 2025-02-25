@@ -281,3 +281,51 @@ export const deleteCourseResource = /* GraphQL */ `mutation DeleteCourseResource
   APITypes.DeleteCourseResourceMutationVariables,
   APITypes.DeleteCourseResourceMutation
 >;
+export const createSystemSetting = /* GraphQL */ `mutation CreateSystemSetting(
+  $input: CreateSystemSettingInput!
+  $condition: ModelSystemSettingConditionInput
+) {
+  createSystemSetting(input: $input, condition: $condition) {
+    id
+    value
+    createdAt
+    updatedAt
+    __typename
+  }
+}
+` as GeneratedMutation<
+  APITypes.CreateSystemSettingMutationVariables,
+  APITypes.CreateSystemSettingMutation
+>;
+export const updateSystemSetting = /* GraphQL */ `mutation UpdateSystemSetting(
+  $input: UpdateSystemSettingInput!
+  $condition: ModelSystemSettingConditionInput
+) {
+  updateSystemSetting(input: $input, condition: $condition) {
+    id
+    value
+    createdAt
+    updatedAt
+    __typename
+  }
+}
+` as GeneratedMutation<
+  APITypes.UpdateSystemSettingMutationVariables,
+  APITypes.UpdateSystemSettingMutation
+>;
+export const deleteSystemSetting = /* GraphQL */ `mutation DeleteSystemSetting(
+  $input: DeleteSystemSettingInput!
+  $condition: ModelSystemSettingConditionInput
+) {
+  deleteSystemSetting(input: $input, condition: $condition) {
+    id
+    value
+    createdAt
+    updatedAt
+    __typename
+  }
+}
+` as GeneratedMutation<
+  APITypes.DeleteSystemSettingMutationVariables,
+  APITypes.DeleteSystemSettingMutation
+>;
