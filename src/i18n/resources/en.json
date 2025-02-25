@@ -448,6 +448,7 @@
     "email": "Mail Address",
     "id": "ID",
     "name": "Name",
+    "notSetInitialPassword": "Initial password is not set.",
     "register": "Register",
     "registered": "Registered.",
     "supplement": "Supplement",

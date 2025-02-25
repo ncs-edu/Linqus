@@ -5,6 +5,7 @@ export const queryKeys = {
     listAllUsersInGroup: (groupName: AdminQueriesGroup) => [...queryKeys.listAllUsers, groupName] as const,
     graphqlListAllExtraUserInfos: ["ExtraUserInfo"] as const,
     graphqlListAllSystemSettings: ["SystemSetting"] as const,
+    graphqlGetSystemSetting: (id: string) => [...queryKeys.graphqlListAllSystemSettings, id] as const,
     graphqlListAllCourseGroups: ["CourseGroup"] as const,
     graphqlListAllCourses: ["Course"] as const,
     graphqlListAllCourseUserInfo: ["CourseUserInfo"] as const,

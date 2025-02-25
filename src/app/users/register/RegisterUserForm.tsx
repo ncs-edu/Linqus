@@ -5,15 +5,17 @@ import { useTranslation } from "react-i18next";
 import { Box } from "@mui/material";
 import { Formik } from "formik";
 import * as yup from "yup";
+import { useMutation, useQueryClient  } from "@tanstack/react-query";
 import MiraCalForm from "@/components/MiraCalForm";
 import MiraCalTextField from "@/components/MiraCalTextField";
 import MiraCalCheckbox from "@/components/MiraCalCheckbox";
 import MiraCalFormAction from "@/components/MiraCalFormAction";
 import MiraCalButton from "@/components/MiraCalButton";
-import { MiraCalUser } from "@/types/user";
-import { useMutation, useQueryClient  } from "@tanstack/react-query";
-import { useEnqueueSnackbar } from "@/hooks/ui";
 import MiraCalAutoCompleteTextField from "@/components/MiraCalAutoCompleteTextField";
+import { useEnqueueSnackbar } from "@/hooks/ui";
+import { useGetSystemSetting } from "@/services/graphql";
+import { initialPassword } from "@/services/SystemSettingsKey";
+import { MiraCalUser } from "@/types/user";
 import { useMiraCalUsersContext } from "../hook";
 import { createMiraCalUser, invalidateMiraCalUserQuery } from "../user";
 
@@ -23,6 +25,7 @@ type RegisterUserFormProps = {
 
 export const RegisterUserForm: FC<RegisterUserFormProps> = ({ update }) => {
     const { t } = useTranslation("translation", { keyPrefix: "users/register/RegisterUserForm" });
+    const qInitialPassword = useGetSystemSetting(initialPassword);
 
     const validationSchema = useMemo(() => yup.object().shape({
         id: yup.string().required().default(""),
@@ -39,7 +42,13 @@ export const RegisterUserForm: FC<RegisterUserFormProps> = ({ update }) => {
     const enqueueSnackbar = useEnqueueSnackbar();
     const queryClient = useQueryClient();
     const mutation = useMutation({
-        mutationFn: createMiraCalUser,
+        async mutationFn(values: MiraCalUser) {
+            const initialPassword = qInitialPassword.data?.value;
+            if (!initialPassword) {
+                throw new Error(t("notSetInitialPassword", "初期パスワードが設定されていません。"));
+            }
+            return await createMiraCalUser(values, initialPassword);
+        },
         onSuccess(data, variables, context) {
             enqueueSnackbar(t("registered", "登録しました。"), { variant: "success" });
 
@@ -113,7 +122,7 @@ export const RegisterUserForm: FC<RegisterUserFormProps> = ({ update }) => {
                         <MiraCalButton
                             variant="contained"
                             type="submit"
-                            disabled={mutation.isPending}
+                            disabled={mutation.isPending || !qInitialPassword.isFetched}
                         >
                             {t("register", "登録")}
                         </MiraCalButton>
