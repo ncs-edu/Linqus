@@ -407,7 +407,8 @@
     "errorNoValidData": "有効なデータが入力されていません。",
     "import": "取込",
     "imported": "取り込みました。",
-    "inputError": "入力データにエラーがあります。"
+    "inputError": "入力データにエラーがあります。",
+    "notSetInitialPassword": "初期パスワードが設定されていません。"
   },
   "users/bulkImport/PreviewTable": {
     "email": "メールアドレス",
@@ -449,6 +450,7 @@
   "users/ResetPasswordDialog": {
     "cancel": "キャンセル",
     "description": "選択したユーザーのパスワードを初期パスワードにリセットします。",
+    "notSetInitialPassword": "初期パスワードが設定されていません。",
     "resetPassword": "パスワードリセット",
     "successMessage": "選択したユーザーのパスワードをリセットしました。"
   },

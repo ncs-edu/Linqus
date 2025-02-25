@@ -37,7 +37,7 @@ export const ResetPasswordDialog: FC<ResetPasswordDialogProps> = ({
         async mutationFn() {
             const initialPassword = qInitialPassword.data?.value;
             if (!initialPassword) {
-                throw new Error(t("", ""));
+                throw new Error(t("notSetInitialPassword", "初期パスワードが設定されていません。"));
             }
 
             const users = data ?? [];

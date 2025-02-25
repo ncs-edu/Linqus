@@ -407,7 +407,8 @@
     "errorNoValidData": "No valid data.",
     "import": "Import",
     "imported": "Imported.",
-    "inputError": "Input data has errors."
+    "inputError": "Input data has errors.",
+    "notSetInitialPassword": "Initial password is not set."
   },
   "users/bulkImport/PreviewTable": {
     "email": "Mail Address",
@@ -449,6 +450,7 @@
   "users/ResetPasswordDialog": {
     "cancel": "Cancel",
     "description": "Resets the selected user's password to the initial password.",
+    "notSetInitialPassword": "Initial password is not set.",
     "resetPassword": "Reset Password",
     "successMessage": "The password for the selected users has been reset."
   },
