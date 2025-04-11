@@ -25,11 +25,11 @@ export default function Home() {
           </Card>
         </Link>
         {authState.groups?.admins && (
-          <Link href="/users">
+          <Link href="/editCourses">
             <Card>
               <CardContent>
-                <Typography variant="h6">ユーザー</Typography>
-                <Typography variant="caption">講座利用ユーザーの管理を行う</Typography>
+                <Typography variant="h6">講座編集</Typography>
+                <Typography variant="caption">講座の編集を行う</Typography>
               </CardContent>
               <CardActions>
                 <Button size="small">設定を行う（管理者専用）</Button>
@@ -38,11 +38,11 @@ export default function Home() {
           </Link>
         )}
         {authState.groups?.admins && (
-          <Link href="/editCourses">
+          <Link href="/users">
             <Card>
               <CardContent>
-                <Typography variant="h6">講座編集</Typography>
-                <Typography variant="caption">講座の編集を行う</Typography>
+                <Typography variant="h6">ユーザー</Typography>
+                <Typography variant="caption">講座利用ユーザーの管理を行う</Typography>
               </CardContent>
               <CardActions>
                 <Button size="small">設定を行う（管理者専用）</Button>
