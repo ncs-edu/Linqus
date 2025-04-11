@@ -180,18 +180,18 @@ export const MiraCalMainUI: FC<PropsWithChildren> = ({
                         text={t("home", "ホーム")}
                         icon={<HomeIcon />}
                     />
-                    {authState.groups?.admins && (<LinkItem
-                        open={open}
-                        href="/users"
-                        text={t("users", "ユーザー")}
-                        icon={<PeopleAltIcon />}
-                    />)}
                     <LinkItem
                         open={open}
                         href="/courses"
                         text={t("courses", "講座")}
                         icon={<LibraryBooksIcon />}
                     />
+                    {authState.groups?.admins && (<LinkItem
+                        open={open}
+                        href="/users"
+                        text={t("users", "ユーザー")}
+                        icon={<PeopleAltIcon />}
+                    />)}
                     {authState.groups?.admins && (<LinkItem
                         open={open}
                         href="/editCourses"
