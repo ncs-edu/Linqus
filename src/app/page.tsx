@@ -13,6 +13,17 @@ export default function Home() {
     <>
       <Typography variant="h5">{`ようこそ、${authState.name}さん！`}</Typography>
       <Box display="flex" flexDirection="row" flexWrap="wrap" gap={2} pt={2}>
+        <Link href="/courses">
+          <Card>
+            <CardContent>
+              <Typography variant="h6">講座</Typography>
+              <Typography variant="caption">講座選択を行う</Typography>
+            </CardContent>
+            <CardActions>
+              <Button size="small">講座を選択する</Button>
+            </CardActions>
+          </Card>
+        </Link>
         {authState.groups?.admins && (
           <Link href="/users">
             <Card>
@@ -26,17 +37,6 @@ export default function Home() {
             </Card>
           </Link>
         )}
-        <Link href="/courses">
-          <Card>
-            <CardContent>
-              <Typography variant="h6">講座</Typography>
-              <Typography variant="caption">講座選択を行う</Typography>
-            </CardContent>
-            <CardActions>
-              <Button size="small">講座を選択する</Button>
-            </CardActions>
-          </Card>
-        </Link>
         {authState.groups?.admins && (
           <Link href="/editCourses">
             <Card>

@@ -119,6 +119,7 @@ export const EditUserSettingsForm: FC<EditUserSettingsFormProps> = ({ confirming
                         name="name"
                         label={t("name", "氏名")}
                         type="text"
+                        disabled={true}
                     />
                     <MiraCalErrorAlert error={mutation.error} />
                     <MiraCalFormAction>
