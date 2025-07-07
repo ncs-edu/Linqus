@@ -4360,3 +4360,12 @@ dialog :link{
     display:none;
   }
 }
+
+/* PDFファイルのコピー防止 */
+#viewer .textLayer {
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  pointer-events: none;
+}

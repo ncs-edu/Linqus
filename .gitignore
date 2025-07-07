@@ -35,6 +35,14 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+
+# pdf.jsのbuildフォルダは含める
+!public/pdfjs/build/
+!public/pdfjs-legacy/build/
+
+# Explorerの設定ファイルは不要
+desktop.ini
+
 #amplify-do-not-edit-begin
 amplify/\#current-cloud-backend
 amplify/.config/local-*
@@ -56,11 +64,3 @@ amplifytools.xcconfig
 .secret-*
 **.sample
 #amplify-do-not-edit-end
-
-# pdf.jsのbuildフォルダは含める
-!public/pdfjs/build/
-!public/pdfjs-legacy/build/
-
-# Explorerの設定ファイルは不要
-desktop.ini
-
