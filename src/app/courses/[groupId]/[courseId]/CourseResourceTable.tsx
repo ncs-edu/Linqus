@@ -154,7 +154,7 @@ export const CourseResourceTable: FC<CourseResourceTableProps> = () => {
                 <Box>
                     <MiraCalTable
                         table={table}
-                        onRowClick={x => { router.push(`/courses/${group?.id}/${course?.id}/${x.id}`); }}
+                        onRowClick={x => { router.push(`/courses/${group?.id}/${course?.id}/${x.id}`, {scroll: true}); }}
                     />
                 </Box>
             </Box>

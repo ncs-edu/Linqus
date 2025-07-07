@@ -42,7 +42,7 @@ const LinkItem: FC<LinkItemProps> = ({
     return (
         <Box>
             {!!item ? (
-                <ListItemButton onClick={() => router.push(url)} selected={selected}>
+                <ListItemButton onClick={() => router.push(url, {scroll: true})} selected={selected}>
                     <ListItemText>{x}</ListItemText>
                 </ListItemButton>
             ) : (

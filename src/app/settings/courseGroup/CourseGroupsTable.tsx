@@ -107,7 +107,7 @@ export const CourseGroupsTable: FC<CourseGroupsTableProps> = ({  }) => {
             <Box>
                 <MiraCalTable
                     table={table}
-                    onRowClick={courseGroup => router.push(`/settings/courseGroup/${courseGroup.id}`)}
+                    onRowClick={courseGroup => router.push(`/settings/courseGroup/${courseGroup.id}`, {scroll: true})}
                 />
             </Box>
             <DeleteCourseGroupDialog {...deleteDialogState} onDelete={() => table.resetRowSelection()} />

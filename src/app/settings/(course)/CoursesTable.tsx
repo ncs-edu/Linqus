@@ -129,7 +129,7 @@ export const CoursesTable: FC<CoursesTableProps> = ({  }) => {
             <Box>
                 <MiraCalTable
                     table={table}
-                    onRowClick={course => router.push(`/settings/${course.id}`)}
+                    onRowClick={course => router.push(`/settings/${course.id}`, {scroll: true})}
                 />
             </Box>
             <BulkEditCourseDialog {...bulkEditDialogState} />

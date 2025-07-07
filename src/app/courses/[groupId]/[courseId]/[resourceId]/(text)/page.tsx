@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import Link from "next/link";
 import { Box, Typography } from "@mui/material";
@@ -21,7 +21,7 @@ export default function Page({ params }: { params: { resourceId: string }}) {
     const data = useMemo(() => courseResource.query.data?.find(x => x.id === id), [courseResource.query.data, id]);
     const fileQuery = useStorageFileForUsers(data?.textPath);
     const fileURL = useMemo(() => encodeURIComponent(fileQuery.data ?? ""), [fileQuery.data]);
-    const viewerURL = `/pdfjs-legacy/web/viewer.html?file=${fileURL}#pagemode=none`;
+    const viewerURL = `/pdfjs-legacy/web/viewer.html?file=${fileURL}#pagemode=none`; // 
     const { contentsHeight, elementRef } = useContentsHeight();
 
     return (
