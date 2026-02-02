@@ -108,7 +108,7 @@ const components = {
 
         return (
             <View textAlign="center" padding={tokens.space.large}>
-                <Image width={180} height={54} alt="MiraCal" src={`/img/logo@0.5x-${env}.png`} />
+                <Image width={180} height={54} alt="Linqus" src={`/img/logo@0.5x-${env}.png`} />
             </View>
         );
     },

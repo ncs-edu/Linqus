@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { Box, Typography } from "@mui/material";
 import Link from "next/link";
 import { useUpdatedAt } from "@/hooks/ui";
-import MiraCalBreadcrumbs from "@/components/MiraCalBreadcrumbs";
+import LinqusBreadcrumbs from "@/components/LinqusBreadcrumbs";
 import ChangePasswordForm from "./ChangePasswordForm";
 import EditUserSettingsForm from "./EditUserSettingsForm";
 import ConfirmUserSettingsForm from "./ConfirmUserSettingsForm";
@@ -18,10 +18,10 @@ function Page() {
 
     return (
         <>
-            <MiraCalBreadcrumbs>
+            <LinqusBreadcrumbs>
                 <Link href="/">{t("home", "ホーム")}</Link>
                 <Typography>{t("settings", "設定")}</Typography>
-            </MiraCalBreadcrumbs>
+            </LinqusBreadcrumbs>
             <Box pt={2}>
                 {confirmingEmail ? (
                     <ConfirmUserSettingsForm

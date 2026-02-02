@@ -7,10 +7,10 @@ import * as yup from "yup";
 import { Dialog, DialogActions, DialogContent, DialogTitle } from "@mui/material";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEnqueueSnackbar } from "@/hooks/ui";
-import { MiraCalUser } from "@/types/user";
-import MiraCalForm from "@/components/MiraCalForm";
-import MiraCalAutoCompleteTextField from "@/components/MiraCalAutoCompleteTextField";
-import MiraCalButton from "@/components/MiraCalButton";
+import { LinqusUser } from "@/types/user";
+import LinqusForm from "@/components/LinqusForm";
+import LinqusAutoCompleteTextField from "@/components/LinqusAutoCompleteTextField";
+import LinqusButton from "@/components/LinqusButton";
 import { queryKeys } from "@/services/queryKeys";
 import { graphqlUpdateExtraUserInfo } from "@/services/graphql";
 
@@ -22,8 +22,8 @@ type FormValues = {
 type BulkEditUserDialogProps = {
     isOpened: boolean,
     close: () => void,
-    data: MiraCalUser[] | null,
-    users: MiraCalUser[],
+    data: LinqusUser[] | null,
+    users: LinqusUser[],
 };
 
 export const BulkEditUserDialog: FC<BulkEditUserDialogProps> = ({
@@ -96,35 +96,35 @@ export const BulkEditUserDialog: FC<BulkEditUserDialogProps> = ({
                 initialValues={initialValues}
                 onSubmit={onSubmit}
             >
-                <MiraCalForm disablePadding disableGap>
+                <LinqusForm disablePadding disableGap>
                     <DialogContent sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-                        <MiraCalAutoCompleteTextField
+                        <LinqusAutoCompleteTextField
                             name="supplementCategory"
                             label={t("supplementCategory", "補足分類")}
                             options={supplementCategories}
                         />
-                        <MiraCalAutoCompleteTextField
+                        <LinqusAutoCompleteTextField
                             name="supplement"
                             label={t("supplement", "補足")}
                             options={supplements}
                         />
                     </DialogContent>
                     <DialogActions sx={{ p: 3, pt: 0 }}>
-                        <MiraCalButton
+                        <LinqusButton
                             variant="contained"
                             type="submit"
                             disabled={mutation.isPending}
                         >
                             {t("save", "保存")}
-                        </MiraCalButton>
-                        <MiraCalButton
+                        </LinqusButton>
+                        <LinqusButton
                             variant="contained"
                             onClick={close}
                         >
                             {t("cancel", "キャンセル")}
-                        </MiraCalButton>
+                        </LinqusButton>
                     </DialogActions>
-                </MiraCalForm>
+                </LinqusForm>
             </Formik>
         </Dialog>
     );

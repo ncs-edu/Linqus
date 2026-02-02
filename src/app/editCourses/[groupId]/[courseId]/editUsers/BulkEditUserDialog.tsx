@@ -7,10 +7,10 @@ import * as yup from "yup";
 import { Dialog, DialogActions, DialogContent, DialogTitle } from "@mui/material";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEnqueueSnackbar } from "@/hooks/ui";
-import MiraCalForm from "@/components/MiraCalForm";
-import MiraCalButton from "@/components/MiraCalButton";
-import MiraCalCheckbox from "@/components/MiraCalCheckbox";
-import MiraCalTextField from "@/components/MiraCalTextField";
+import LinqusForm from "@/components/LinqusForm";
+import LinqusButton from "@/components/LinqusButton";
+import LinqusCheckbox from "@/components/LinqusCheckbox";
+import LinqusTextField from "@/components/LinqusTextField";
 import { graphqlDeleteCourseUserInfo } from "@/services/graphql";
 import { queryKeys } from "@/services/queryKeys";
 import { useCourseResource } from "../hook";
@@ -122,39 +122,39 @@ export const BulkEditUserDialog: FC<BulkEditUserDialogProps> = ({
                 initialValues={initialValues}
                 onSubmit={onSubmit}
             >
-                <MiraCalForm disablePadding disableGap>
+                <LinqusForm disablePadding disableGap>
                     <DialogContent sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-                        <MiraCalCheckbox
+                        <LinqusCheckbox
                             name="isMember"
                             label={t("isMember", "受講者")}
                         />
-                        <MiraCalTextField
+                        <LinqusTextField
                             name="beginDate"
                             label={t("beginDate", "開始日")}
                             type="date"
                         />
-                        <MiraCalTextField
+                        <LinqusTextField
                             name="endDate"
                             label={t("endDate", "終了日")}
                             type="date"
                         />
                     </DialogContent>
                     <DialogActions sx={{ p: 3, pt: 0 }}>
-                        <MiraCalButton
+                        <LinqusButton
                             variant="contained"
                             type="submit"
                             disabled={mutation.isPending}
                         >
                             {t("save", "保存")}
-                        </MiraCalButton>
-                        <MiraCalButton
+                        </LinqusButton>
+                        <LinqusButton
                             variant="contained"
                             onClick={close}
                         >
                             {t("cancel", "キャンセル")}
-                        </MiraCalButton>
+                        </LinqusButton>
                     </DialogActions>
-                </MiraCalForm>
+                </LinqusForm>
             </Formik>
         </Dialog>
     );

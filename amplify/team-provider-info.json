@@ -1,129 +1,41 @@
 {
-  "staging": {
+  "linqus": {
     "awscloudformation": {
-      "AuthRoleName": "amplify-miracal-staging-133411-authRole",
-      "UnauthRoleArn": "arn:aws:iam::590183797717:role/amplify-miracal-staging-133411-unauthRole",
-      "AuthRoleArn": "arn:aws:iam::590183797717:role/amplify-miracal-staging-133411-authRole",
+      "AuthRoleName": "amplify-linqus-linqus-3229a-authRole",
+      "UnauthRoleArn": "arn:aws:iam::590183797717:role/amplify-linqus-linqus-3229a-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::590183797717:role/amplify-linqus-linqus-3229a-authRole",
       "Region": "ap-northeast-3",
-      "DeploymentBucketName": "amplify-miracal-staging-133411-deployment",
-      "UnauthRoleName": "amplify-miracal-staging-133411-unauthRole",
-      "StackName": "amplify-miracal-staging-133411",
-      "StackId": "arn:aws:cloudformation:ap-northeast-3:590183797717:stack/amplify-miracal-staging-133411/4bee5780-5476-11ef-95ca-060c4de2abdd",
-      "AmplifyAppId": "d2in52mcpu7l0i"
+      "DeploymentBucketName": "amplify-linqus-linqus-3229a-deployment",
+      "UnauthRoleName": "amplify-linqus-linqus-3229a-unauthRole",
+      "StackName": "amplify-linqus-linqus-3229a",
+      "StackId": "arn:aws:cloudformation:ap-northeast-3:590183797717:stack/amplify-linqus-linqus-3229a/e07db940-ffd8-11f0-99e5-066a10d87967",
+      "AmplifyAppId": "dvtmq6eeb9rka"
     },
     "categories": {
       "auth": {
-        "miracal0da079b7": {},
+        "linqus0da079b7": {},
         "userPoolGroups": {}
       },
       "function": {
         "AdminQueriesa217cd4d": {
-          "deploymentBucketName": "amplify-miracal-staging-133411-deployment",
-          "s3Key": "amplify-builds/AdminQueriesa217cd4d-674145334552494a3762-build.zip"
+          "deploymentBucketName": "amplify-linqus-linqus-3229a-deployment",
+          "s3Key": "amplify-builds/AdminQueriesa217cd4d-31315a364e4363495876-build.zip"
         },
-        "miracalGetResourceURL": {
-          "deploymentBucketName": "amplify-miracal-staging-133411-deployment",
-          "s3Key": "amplify-builds/miracalGetResourceURL-57562f4d5272695a3733-build.zip"
+        "linqusGetResourceURL": {
+          "deploymentBucketName": "amplify-linqus-linqus-3229a-deployment",
+          "s3Key": "amplify-builds/linqusGetResourceURL-4e44576544796b377266-build.zip"
         },
-        "miracal0da079b7": {},
-        "miracal": {},
-        "miracalStorage": {},
+        "linqus0da079b7": {},
+        "linqus": {},
+        "linqusStorage": {},
         "userPoolGroups": {}
       },
       "api": {
         "AdminQueries": {},
-        "miracal": {}
+        "linqus": {}
       },
       "storage": {
-        "miracalStorage": {}
-      }
-    }
-  },
-  "dev": {
-    "awscloudformation": {
-      "AuthRoleName": "amplify-miracal-dev-145007-authRole",
-      "UnauthRoleArn": "arn:aws:iam::590183797717:role/amplify-miracal-dev-145007-unauthRole",
-      "AuthRoleArn": "arn:aws:iam::590183797717:role/amplify-miracal-dev-145007-authRole",
-      "Region": "ap-northeast-3",
-      "DeploymentBucketName": "amplify-miracal-dev-145007-deployment",
-      "UnauthRoleName": "amplify-miracal-dev-145007-unauthRole",
-      "StackName": "amplify-miracal-dev-145007",
-      "StackId": "arn:aws:cloudformation:ap-northeast-3:590183797717:stack/amplify-miracal-dev-145007/1332ddd0-5093-11ef-904c-0697f7280267",
-      "AmplifyAppId": "d2in52mcpu7l0i"
-    },
-    "categories": {
-      "auth": {
-        "miracal0da079b7": {},
-        "userPoolGroups": {}
-      },
-      "function": {
-        "AdminQueriesa217cd4d": {
-          "deploymentBucketName": "amplify-miracal-dev-145007-deployment",
-          "s3Key": "amplify-builds/AdminQueriesa217cd4d-524f332b576e7066316d-build.zip"
-        },
-        "miracalGetResourceURL": {
-          "deploymentBucketName": "amplify-miracal-dev-145007-deployment",
-          "s3Key": "amplify-builds/miracalGetResourceURL-57562f4d5272695a3733-build.zip"
-        },
-        "miracal0da079b7": {},
-        "miracal": {},
-        "miracalStorage": {},
-        "userPoolGroups": {}
-      },
-      "api": {
-        "AdminQueries": {},
-        "miracal": {}
-      },
-      "storage": {
-        "miracalStorage": {}
-      }
-    }
-  },
-  "main": {
-    "awscloudformation": {
-      "AuthRoleName": "amplify-miracal-main-162616-authRole",
-      "UnauthRoleArn": "arn:aws:iam::590183797717:role/amplify-miracal-main-162616-unauthRole",
-      "AuthRoleArn": "arn:aws:iam::590183797717:role/amplify-miracal-main-162616-authRole",
-      "Region": "ap-northeast-3",
-      "DeploymentBucketName": "amplify-miracal-main-162616-deployment",
-      "UnauthRoleName": "amplify-miracal-main-162616-unauthRole",
-      "StackName": "amplify-miracal-main-162616",
-      "StackId": "arn:aws:cloudformation:ap-northeast-3:590183797717:stack/amplify-miracal-main-162616/81f19f60-50a0-11ef-ab28-06972c872755",
-      "AmplifyAppId": "d2in52mcpu7l0i"
-    },
-    "categories": {
-      "auth": {
-        "miracal0da079b7": {},
-        "userPoolGroups": {}
-      },
-      "function": {
-        "AdminQueriesa217cd4d": {
-          "deploymentBucketName": "amplify-miracal-main-162616-deployment",
-          "s3Key": "amplify-builds/AdminQueriesa217cd4d-4c767142344577424738-build.zip"
-        },
-        "miracalGetResourceURL": {
-          "deploymentBucketName": "amplify-miracal-main-162616-deployment",
-          "s3Key": "amplify-builds/miracalGetResourceURL-57562f4d5272695a3733-build.zip"
-        },
-        "testfunc": {
-          "deploymentBucketName": "amplify-miracal-main-162616-deployment",
-          "s3Key": "amplify-builds/testfunc-4b53647830315a752f2b-build.zip"
-        },
-        "testfunc2": {
-          "deploymentBucketName": "amplify-miracal-main-162616-deployment",
-          "s3Key": "amplify-builds/testfunc2-536a6461383273735179-build.zip"
-        },
-        "miracal0da079b7": {},
-        "miracal": {},
-        "miracalStorage": {},
-        "userPoolGroups": {}
-      },
-      "api": {
-        "AdminQueries": {},
-        "miracal": {}
-      },
-      "storage": {
-        "miracalStorage": {}
+        "linqusStorage": {}
       }
     }
   }

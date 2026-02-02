@@ -1,0 +1,27 @@
+"use client";
+
+import { FC } from "react";
+import { TextField, TextFieldProps } from "@mui/material";
+import { useField } from "formik";
+
+type LinqusTextFieldProps = TextFieldProps & {
+    name: string,
+}
+
+export const LinqusTextField: FC<LinqusTextFieldProps> = ({ ...props }) => {
+    const [field, meta, helper] = useField(props.name);
+
+    return (
+        <TextField
+            InputLabelProps={{
+                shrink: true,
+                ...props.InputLabelProps,
+            }}
+            error={!!(meta.touched && meta.error)}
+            helperText={meta.touched && meta.error}
+            {...props}
+            {...field}
+        />
+    );
+};
+export default LinqusTextField;

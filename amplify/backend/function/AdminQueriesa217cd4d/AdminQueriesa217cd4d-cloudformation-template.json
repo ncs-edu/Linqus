@@ -1,13 +1,13 @@
 {
   "AWSTemplateFormatVersion": "2010-09-09",
-  "Description": "{\"createdOn\":\"Windows\",\"createdBy\":\"Amplify\",\"createdWith\":\"12.10.0\",\"stackType\":\"function-Lambda\",\"metadata\":{}}",
+  "Description": "{\"createdOn\":\"Windows\",\"createdBy\":\"Amplify\",\"createdWith\":\"14.0.0\",\"stackType\":\"function-Lambda\",\"metadata\":{\"whyContinueWithGen1\":\"I am a current Gen 1 user\"}}",
   "Parameters": {
     "env": {
       "Type": "String"
     },
-    "authmiracal0da079b7UserPoolId": {
+    "authlinqus0da079b7UserPoolId": {
       "Type": "String",
-      "Default": "authmiracal0da079b7UserPoolId"
+      "Default": "authlinqus0da079b7UserPoolId"
     },
     "deploymentBucketName": {
       "Type": "String"
@@ -60,7 +60,7 @@
             },
             "GROUP": "admins",
             "USERPOOL": {
-              "Ref": "authmiracal0da079b7UserPoolId"
+              "Ref": "authlinqus0da079b7UserPoolId"
             }
           }
         },
@@ -195,7 +195,7 @@
                     },
                     ":userpool/",
                     {
-                      "Ref": "authmiracal0da079b7UserPoolId"
+                      "Ref": "authlinqus0da079b7UserPoolId"
                     }
                   ]
                 ]

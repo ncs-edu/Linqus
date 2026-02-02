@@ -4,9 +4,9 @@ import { FC, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle } from "@mui/material";
 import { useMutation } from "@tanstack/react-query";
-import MiraCalLinearProgressWithLabel from "@/components/MiraCalLinearProgressWithLabel";
+import LinqusLinearProgressWithLabel from "@/components/LinqusLinearProgressWithLabel";
 import { useEnqueueSnackbar } from "@/hooks/ui";
-import { MiraCalUser } from "@/types/user";
+import { LinqusUser } from "@/types/user";
 import { adminSetUserPassword } from "@/services/AdminQueries";
 import { useGetSystemSetting } from "@/services/graphql";
 import { initialPassword } from "@/services/SystemSettingsKey";
@@ -14,7 +14,7 @@ import { initialPassword } from "@/services/SystemSettingsKey";
 type ResetPasswordDialogProps = {
     isOpened: boolean,
     close: () => void,
-    data: MiraCalUser[] | null,
+    data: LinqusUser[] | null,
     resetRowSelection: () => void,
 };
 
@@ -79,7 +79,7 @@ export const ResetPasswordDialog: FC<ResetPasswordDialogProps> = ({
                     {t("description", "選択したユーザーのパスワードを初期パスワードにリセットします。")}
                 </DialogContentText>
                 {mutation.isPending && (
-                    <MiraCalLinearProgressWithLabel value={progressValue} label={progressLabel} />
+                    <LinqusLinearProgressWithLabel value={progressValue} label={progressLabel} />
                 )}
             </DialogContent>
             <DialogActions sx={{ p: 3, pt: 0 }}>

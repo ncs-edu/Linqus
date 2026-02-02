@@ -9,9 +9,9 @@ import * as yup from "yup";
 import { graphqlOperation, GraphQLResult } from "@aws-amplify/api-graphql";
 import { DeleteSystemSettingInput, DeleteSystemSettingMutation, DeleteSystemSettingMutationVariables, SystemSetting } from "@/API";
 import { client } from "@/components/APIClientProvider";
-import MiraCalForm from "@/components/MiraCalForm";
-import MiraCalTextField from "@/components/MiraCalTextField";
-import MiraCalButton from "@/components/MiraCalButton";
+import LinqusForm from "@/components/LinqusForm";
+import LinqusTextField from "@/components/LinqusTextField";
+import LinqusButton from "@/components/LinqusButton";
 import { deleteSystemSetting } from "@/graphql/mutations";
 import { useEnqueueSnackbar } from "@/hooks/ui";
 import { queryKeys } from "@/services/queryKeys";
@@ -99,32 +99,32 @@ export const DeleteSystemSettingDialog: FC<DeleteSystemSettingDialogProps> = ({
                 initialValues={initialValues}
                 onSubmit={onSubmit}
             >
-                <MiraCalForm disablePadding disableGap>
+                <LinqusForm disablePadding disableGap>
                     <DialogContent sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
                         <DialogContentText>
                             {t("pushDeleteButton", "選択中の{{count}}件のデータを削除するには「delete」を入力してから削除ボタンを押してください。", { count: data?.length })}
                         </DialogContentText>
-                        <MiraCalTextField
+                        <LinqusTextField
                             name="key"
                             type="text"
                         />
                     </DialogContent>
                     <DialogActions sx={{ p: 3, pt: 0 }}>
-                        <MiraCalButton
+                        <LinqusButton
                             variant="contained"
                             type="submit"
                             disabled={mutation.isPending}
                         >
                             {t("delete", "削除")}
-                        </MiraCalButton>
-                        <MiraCalButton
+                        </LinqusButton>
+                        <LinqusButton
                             variant="contained"
                             onClick={close}
                         >
                             {t("cancel", "キャンセル")}
-                        </MiraCalButton>
+                        </LinqusButton>
                     </DialogActions>
-                </MiraCalForm>
+                </LinqusForm>
             </Formik>
         </Dialog>
     );

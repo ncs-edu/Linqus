@@ -6,11 +6,11 @@ import { Box } from "@mui/material";
 import { Formik } from "formik";
 import * as yup from "yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import MiraCalForm from "@/components/MiraCalForm";
-import MiraCalTextField from "@/components/MiraCalTextField";
-import MiraCalFormAction from "@/components/MiraCalFormAction";
-import MiraCalButton from "@/components/MiraCalButton";
-import { FileUploadState, MiraCalFileUpload } from "@/components/MiraCalFileUpload";
+import LinqusForm from "@/components/LinqusForm";
+import LinqusTextField from "@/components/LinqusTextField";
+import LinqusFormAction from "@/components/LinqusFormAction";
+import LinqusButton from "@/components/LinqusButton";
+import { FileUploadState, LinqusFileUpload } from "@/components/LinqusFileUpload";
 import { useEnqueueSnackbar } from "@/hooks/ui";
 import { queryKeys } from "@/services/queryKeys";
 import { useCourseResource } from "../hook";
@@ -120,52 +120,52 @@ export const CreateCourseResourceForm: FC<CreateCourseResourceFormProps> = ({ up
                 initialValues={initialValues}
                 onSubmit={onSubmit}
             >
-                <MiraCalForm>
-                    <MiraCalTextField
+                <LinqusForm>
+                    <LinqusTextField
                         name="name"
                         label={t("name", "名前")}
                         type="text"
                     />
-                    <MiraCalTextField
+                    <LinqusTextField
                         name="no"
                         label={t("no.", "No.")}
                         type="text"
                     />
-                    <MiraCalFileUpload
+                    <LinqusFileUpload
                         name="text"
                         label={t("text", "テキスト")}
                         accept="application/pdf"
                         fileRef={textFileRef}
                     />
-                    <MiraCalFileUpload
+                    <LinqusFileUpload
                         name="exercise"
                         label={t("exercise", "問題集")}
                         accept="application/pdf"
                         fileRef={exerciseFileRef}
                     />
-                    <MiraCalFileUpload
+                    <LinqusFileUpload
                         name="sampleCode"
                         label={t("sampleCode", "サンプルコード")}
                         accept="application/pdf"
                         fileRef={sampleCodeFileRef}
                     />
-                    <MiraCalFileUpload
+                    <LinqusFileUpload
                         name="video"
                         label={t("video", "動画")}
                         accept="video/*"
                         fileRef={videoFileRef}
                     />
-                    <MiraCalFormAction>
-                        <MiraCalButton
+                    <LinqusFormAction>
+                        <LinqusButton
                             variant="contained"
                             type="submit"
                             disabled={mutation.isPending}
                             disabledWhenNotDirty={true}
                         >
                             {t("save", "保存")}
-                        </MiraCalButton>
-                    </MiraCalFormAction>
-                </MiraCalForm>
+                        </LinqusButton>
+                    </LinqusFormAction>
+                </LinqusForm>
             </Formik>
         </Box>
     );

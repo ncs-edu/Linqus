@@ -9,7 +9,7 @@ import { createExtraUserInfo, deleteExtraUserInfo } from "@/graphql/mutations";
 import { addUserToGroup, createUser, deleteUser } from "@/services/AdminQueries";
 import { queryKeys } from "@/services/queryKeys";
 import { graphqlCourseUserInfosByUserIdAndCourseId, graphqlDeleteCourseUserInfo } from "@/services/graphql";
-import { MiraCalUser } from "@/types/user";
+import { LinqusUser } from "@/types/user";
 
 async function graphqlCreateExtraUserInfo(input: CreateExtraUserInfoInput) {
     const result = await client.graphql(
@@ -25,7 +25,7 @@ async function graphqlCreateExtraUserInfo(input: CreateExtraUserInfoInput) {
     return result.data?.createExtraUserInfo;
 }
 
-export async function createMiraCalUser(user: MiraCalUser, initialPassword: string) {
+export async function createLinqusUser(user: LinqusUser, initialPassword: string) {
     // cognitoユーザー作成
     await createUser(user, initialPassword);
 
@@ -47,7 +47,7 @@ export async function createMiraCalUser(user: MiraCalUser, initialPassword: stri
             name: user.name,
             email: user.email,
             isAdmin: user.isAdmin,
-        } as MiraCalUser;
+        } as LinqusUser;
     } catch (err) {
         // cognitoユーザー作成後にエラー発生したらユーザーを削除する
         await deleteUser(user);
@@ -70,7 +70,7 @@ async function graphqlDeleteExtraUserInfo(input: DeleteExtraUserInfoInput) {
     return result.data?.deleteExtraUserInfo;
 }
 
-export async function deleteMiraCalUser(user: MiraCalUser) {
+export async function deleteLinqusUser(user: LinqusUser) {
     // cognitoのユーザーを削除
     await deleteUser(user);
 
@@ -91,7 +91,7 @@ export async function deleteMiraCalUser(user: MiraCalUser) {
     };
 }
 
-export function invalidateMiraCalUserQuery(queryClient: QueryClient) {
+export function invalidateLinqusUserQuery(queryClient: QueryClient) {
     queryClient.invalidateQueries({ queryKey: queryKeys.listAllUsers });
     queryClient.invalidateQueries({ queryKey: queryKeys.graphqlListAllExtraUserInfos });
 }

@@ -6,10 +6,10 @@ import { useMutation } from "@tanstack/react-query";
 import { updatePassword } from "aws-amplify/auth";
 import { Formik } from "formik";
 import * as yup from "yup";
-import MiraCalErrorAlert from "@/components/MiraCalErrorAlert";
-import MiraCalForm from "@/components/MiraCalForm";
-import MiraCalFormAction from "@/components/MiraCalFormAction";
-import MiraCalTextField from "@/components/MiraCalTextField";
+import LinqusErrorAlert from "@/components/LinqusErrorAlert";
+import LinqusForm from "@/components/LinqusForm";
+import LinqusFormAction from "@/components/LinqusFormAction";
+import LinqusTextField from "@/components/LinqusTextField";
 import { useEnqueueSnackbar } from "@/hooks/ui";
 import { useTranslation } from "react-i18next";
 
@@ -59,27 +59,27 @@ export const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ update }) => {
                 initialValues={initialValues}
                 onSubmit={onSubmit}
             >
-                <MiraCalForm>
-                    <MiraCalTextField
+                <LinqusForm>
+                    <LinqusTextField
                         name="oldPassword"
                         label={t("oldPassword", "パスワード")}
                         type="password"
                     />
-                    <MiraCalTextField
+                    <LinqusTextField
                         name="newPassword"
                         label={t("newPassword", "新しいパスワード")}
                         type="password"
                     />
-                    <MiraCalTextField
+                    <LinqusTextField
                         name="newPasswordRepeat"
                         label={t("newPasswordRepeat", "新しいパスワード(確認用)")}
                         type="password"
                     />
-                    <MiraCalErrorAlert error={mutation.error} />
-                    <MiraCalFormAction>
+                    <LinqusErrorAlert error={mutation.error} />
+                    <LinqusFormAction>
                         <Button variant="contained" type="submit" disabled={mutation.isPending}>{t("submit", "パスワードを変更")}</Button>
-                    </MiraCalFormAction>
-                </MiraCalForm>
+                    </LinqusFormAction>
+                </LinqusForm>
             </Formik>
         </Box>
     );

@@ -7,8 +7,8 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { fileTypeFromBlob } from "file-type";
 import { basename, extname } from "path";
 import { CourseResource } from "@/API";
-import { FileUploadState } from "@/components/MiraCalFileUpload";
-import { MiraCalLinearProgressWithLabel } from "@/components/MiraCalLinearProgressWithLabel";
+import { FileUploadState } from "@/components/LinqusFileUpload";
+import { LinqusLinearProgressWithLabel } from "@/components/LinqusLinearProgressWithLabel";
 import { useEnqueueSnackbar, useUpdatedAt } from "@/hooks/ui";
 import { queryKeys } from "@/services/queryKeys";
 import { useCourseResource } from "../hook";
@@ -301,7 +301,7 @@ export const BatchCreateForm: FC<FileUploadFormProps> = ({ update, data }) => {
                 ))}
             </Box>
             {mutation.isPending && (
-                <MiraCalLinearProgressWithLabel value={progressValue} label={progressLabel} />
+                <LinqusLinearProgressWithLabel value={progressValue} label={progressLabel} />
             )}
             <Box mt={2}>
                 <Button

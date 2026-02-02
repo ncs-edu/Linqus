@@ -1,19 +1,19 @@
 "use client";
 
 import { createContext, Dispatch, SetStateAction, useContext, useMemo } from "react";
-import { MiraCalUser } from "@/types/user";
+import { LinqusUser } from "@/types/user";
 import { useListAllUsers, useListAllUsersInGroup } from "@/services/AdminQueries";
 import { useListAllExtraUserInfos } from "@/services/graphql";
 
-type UseMiraCalUsersResult = {
-    data: MiraCalUser[],
+type UseLinqusUsersResult = {
+    data: LinqusUser[],
     isLoading: boolean,
     isFetched: boolean,
     isFetching: boolean,
     refetch: () => void,
 };
 
-export function useMiraCalUsers() {
+export function useLinqusUsers() {
     const qUsers = useListAllUsers();
     const qAdmins = useListAllUsersInGroup("admins");
     const qExtras = useListAllExtraUserInfos();
@@ -22,9 +22,9 @@ export function useMiraCalUsers() {
         const isFetched = qUsers.isFetched && qAdmins.isFetched && qExtras.isFetched;
         const isFetching = qUsers.isFetching || qAdmins.isFetching || qExtras.isFetching;
 
-        let data: MiraCalUser[] = [];
+        let data: LinqusUser[] = [];
         if (isFetched) {
-            const m = new Map<string, MiraCalUser>((qUsers.data ?? []).map(x => [x.id, { ...x, isAdmin: false }]));
+            const m = new Map<string, LinqusUser>((qUsers.data ?? []).map(x => [x.id, { ...x, isAdmin: false }]));
 
             for (const admin of (qAdmins.data ?? [])) {
                 const user = m.get(admin.id);
@@ -60,15 +60,15 @@ export function useMiraCalUsers() {
     return ret;
 }
 
-const defaultValue: UseMiraCalUsersResult = {
+const defaultValue: UseLinqusUsersResult = {
     data: [],
     isLoading: true,
     isFetched: false,
     isFetching: true,
     refetch: () => {},
 };
-export const MiraCalUsersContext = createContext(defaultValue);
-export const useMiraCalUsersContext = () => useContext(MiraCalUsersContext);
+export const LinqusUsersContext = createContext(defaultValue);
+export const useLinqusUsersContext = () => useContext(LinqusUsersContext);
 
 export type ExpandMap = {
     [key: string]: boolean,

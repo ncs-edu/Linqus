@@ -7,7 +7,7 @@ export type AdminQueriesUser = {
     name: string,
 };
 
-export type MiraCalUser = AdminQueriesUser & {
+export type LinqusUser = AdminQueriesUser & {
     // cognitoでユーザーがadminsグループに所属しているかどうか
     isAdmin: boolean,
 

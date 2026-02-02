@@ -316,7 +316,7 @@ export async function graphqlDeleteCourseUserInfo(input: DeleteCourseUserInfoInp
     return result.data.deleteCourseUserInfo;
 }
 
-// miracalGetResourceURL
+// linqusGetResourceURL
 export async function graphqlGetResourceURL(filePath: string) {
     const result = await client.graphql(
         graphqlOperation(

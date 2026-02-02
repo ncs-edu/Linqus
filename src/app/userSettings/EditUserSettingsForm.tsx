@@ -1,17 +1,17 @@
 "use client";
 
-import MiraCalForm from "@/components/MiraCalForm";
+import LinqusForm from "@/components/LinqusForm";
 import { Box, Typography } from "@mui/material";
 import { Formik } from "formik";
 import * as yup from "yup";
 import { Dispatch, FC, SetStateAction, useCallback, useMemo } from "react";
 import { useAuthState, useUpdateUserInfo } from "@/hooks/auth";
-import MiraCalTextField from "@/components/MiraCalTextField";
-import MiraCalErrorAlert from "@/components/MiraCalErrorAlert";
-import MiraCalFormAction from "@/components/MiraCalFormAction";
+import LinqusTextField from "@/components/LinqusTextField";
+import LinqusErrorAlert from "@/components/LinqusErrorAlert";
+import LinqusFormAction from "@/components/LinqusFormAction";
 import { useMutation } from "@tanstack/react-query";
 import { updateUserAttributes } from "aws-amplify/auth";
-import MiraCalButton from "@/components/MiraCalButton";
+import LinqusButton from "@/components/LinqusButton";
 import { useEnqueueSnackbar } from "@/hooks/ui";
 import { useTranslation } from "react-i18next";
 
@@ -102,45 +102,45 @@ export const EditUserSettingsForm: FC<EditUserSettingsFormProps> = ({ confirming
                 initialValues={initialValues}
                 onSubmit={onSubmit}
             >
-                <MiraCalForm>
-                    <MiraCalTextField
+                <LinqusForm>
+                    <LinqusTextField
                         name="username"
                         label={t("username", "ユーザーID")}
                         type="text"
                         disabled={true}
                     />
-                    <MiraCalTextField
+                    <LinqusTextField
                         name="email"
                         label={t("email", "メールアドレス")}
                         type="email"
                         disabled={true}
                     />
-                    <MiraCalTextField
+                    <LinqusTextField
                         name="name"
                         label={t("name", "氏名")}
                         type="text"
                         disabled={true}
                     />
-                    <MiraCalErrorAlert error={mutation.error} />
-                    <MiraCalFormAction>
-                        <MiraCalButton
+                    <LinqusErrorAlert error={mutation.error} />
+                    <LinqusFormAction>
+                        <LinqusButton
                             variant="contained"
                             type="submit"
                             disabled={mutation.isPending}
                             disabledWhenNotDirty={true}
                         >
                             {t("submit", "保存")}
-                        </MiraCalButton>
-                        <MiraCalButton
+                        </LinqusButton>
+                        <LinqusButton
                             variant="contained"
                             type="reset"
                             disabled={mutation.isPending}
                             disabledWhenNotDirty={true}
                         >
                             {t("reset", "リセット")}
-                        </MiraCalButton>
-                    </MiraCalFormAction>
-                </MiraCalForm>
+                        </LinqusButton>
+                    </LinqusFormAction>
+                </LinqusForm>
             </Formik>
         </Box>
     );

@@ -4,7 +4,7 @@ import { useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import Link from "next/link";
 import { Box, Typography } from "@mui/material";
-import MiraCalBreadcrumbs from "@/components/MiraCalBreadcrumbs";
+import LinqusBreadcrumbs from "@/components/LinqusBreadcrumbs";
 import { useStorageFileForUsers } from "@/hooks/storage";
 import { useContentsHeight } from "@/hooks/ui";
 import { useCourseResource } from "../../hook";
@@ -26,13 +26,13 @@ export default function Page({ params }: { params: { resourceId: string }}) {
 
     return (
         <>
-            <MiraCalBreadcrumbs>
+            <LinqusBreadcrumbs>
                 <Link href="/">{t("home", "ホーム")}</Link>
                 <Link href="/courses">{t("courses", "講座")}</Link>
                 <Link href={`/courses/${group?.id}`}>{group?.name}</Link>
                 <Link href={`/courses/${group?.id}/${course?.id}`}>{course?.name}</Link>
                 <Typography>{data?.name}</Typography>
-            </MiraCalBreadcrumbs>
+            </LinqusBreadcrumbs>
             {(!courseResource.query.isFetched || !data) ? (
                 <p>Loading...</p>
             ) : (

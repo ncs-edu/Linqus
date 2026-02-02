@@ -6,11 +6,11 @@ import { Box } from "@mui/material";
 import { Formik } from "formik";
 import * as yup from "yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import MiraCalForm from "@/components/MiraCalForm";
-import MiraCalTextField from "@/components/MiraCalTextField";
-import MiraCalAutoCompleteComboBox from "@/components/MiraCalAutoCompleteComboBox";
-import MiraCalFormAction from "@/components/MiraCalFormAction";
-import MiraCalButton from "@/components/MiraCalButton";
+import LinqusForm from "@/components/LinqusForm";
+import LinqusTextField from "@/components/LinqusTextField";
+import LinqusAutoCompleteComboBox from "@/components/LinqusAutoCompleteComboBox";
+import LinqusFormAction from "@/components/LinqusFormAction";
+import LinqusButton from "@/components/LinqusButton";
 import { useEnqueueSnackbar } from "@/hooks/ui";
 import { useCourseGroupOptions, useListQueries } from "../../hook";
 import { graphqlUpdateCourse } from "../operation";
@@ -91,33 +91,33 @@ export const EditCourseForm: FC<EditCourseFormProps> = ({ id }) => {
                 initialValues={initialValues}
                 onSubmit={onSubmit}
             >
-                <MiraCalForm>
-                    <MiraCalTextField
+                <LinqusForm>
+                    <LinqusTextField
                         name="id"
                         label={t("id", "ID")}
                         type="text"
                         disabled={true}
                     />
-                    <MiraCalTextField
+                    <LinqusTextField
                         name="name"
                         label={t("course", "講座")}
                         type="text"
                     />
-                    <MiraCalAutoCompleteComboBox
+                    <LinqusAutoCompleteComboBox
                         name="group"
                         label={t("courseGroup", "講座分類")}
                         options={options}
                     />
-                    <MiraCalFormAction>
-                        <MiraCalButton
+                    <LinqusFormAction>
+                        <LinqusButton
                             variant="contained"
                             type="submit"
                             disabled={mutation.isPending}
                         >
                             {t("save", "保存")}
-                        </MiraCalButton>
-                    </MiraCalFormAction>
-                </MiraCalForm>
+                        </LinqusButton>
+                    </LinqusFormAction>
+                </LinqusForm>
             </Formik>
         </Box>
     );

@@ -1,16 +1,16 @@
 {
-  "components.MiraCalMainUI": {
+  "components.LinqusMainUI": {
     "courses": "講座",
     "editCourses": "講座編集",
     "home": "ホーム",
     "settings": "設定",
     "users": "ユーザー"
   },
-  "components.MiraCalTable": {
+  "components.LinqusTable": {
     "noData": "データがありません",
     "noResources": "{{resource}}がありません"
   },
-  "components.MiraCalTablePagination": {
+  "components.LinqusTablePagination": {
     "displayedRows": "{{count}}件中の{{from}}件目から{{to}}件目",
     "rowsPerPage": "ページあたりの件数"
   },
@@ -26,11 +26,11 @@
     "settings": "設定",
     "users": "ユーザー"
   },
-  "components/MiraCalCsvField": {
+  "components/LinqusCsvField": {
     "downloadTemplate": "テンプレートファイルをダウンロード",
     "selectFile": "ファイル選択"
   },
-  "components/MiraCalFileUpload": {
+  "components/LinqusFileUpload": {
     "delete": "削除",
     "download": "ダウンロード",
     "notSelected": "未選択",
@@ -361,7 +361,7 @@
     "value": "設定値"
   },
   "site.description": "Next.js勉強用サイト",
-  "site.name": "MiraCal",
+  "site.name": "Linqus",
   "users.UsersTable": {
     "action": "操作",
     "bulkEdit": "一括編集",

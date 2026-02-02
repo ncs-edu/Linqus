@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import { Box, Typography } from "@mui/material";
-import MiraCalBreadcrumbs from "@/components/MiraCalBreadcrumbs";
+import LinqusBreadcrumbs from "@/components/LinqusBreadcrumbs";
 import { useUpdatedAt } from "@/hooks/ui";
 import BulkImportForm from "./BulkImportForm";
 
@@ -13,11 +13,11 @@ export default function Page() {
 
     return (
         <>
-            <MiraCalBreadcrumbs>
+            <LinqusBreadcrumbs>
                 <Link href="/">{t("home", "ホーム")}</Link>
                 <Link href="/users/">{t("users", "ユーザー")}</Link>
                 <Typography>{t("bulkImport", "一括取込")}</Typography>
-            </MiraCalBreadcrumbs>
+            </LinqusBreadcrumbs>
             <Box pt={2}>
                 <BulkImportForm key={updatedAt} update={update} />
             </Box>

@@ -7,9 +7,9 @@ import { Formik } from "formik";
 import * as yup from "yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Course } from "@/API";
-import MiraCalForm from "@/components/MiraCalForm";
-import MiraCalButton from "@/components/MiraCalButton";
-import MiraCalAutoCompleteComboBox from "@/components/MiraCalAutoCompleteComboBox";
+import LinqusForm from "@/components/LinqusForm";
+import LinqusButton from "@/components/LinqusButton";
+import LinqusAutoCompleteComboBox from "@/components/LinqusAutoCompleteComboBox";
 import { useEnqueueSnackbar } from "@/hooks/ui";
 import { useCourseGroupOptions, useListQueries } from "../hook";
 import { graphqlUpdateCourse } from "./operation";
@@ -85,30 +85,30 @@ export const BulkEditCourseDialog: FC<BulkEditCourseDialogProps> = ({
                 initialValues={initialValues}
                 onSubmit={onSubmit}
             >
-                <MiraCalForm disablePadding disableGap>
+                <LinqusForm disablePadding disableGap>
                     <DialogContent sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-                        <MiraCalAutoCompleteComboBox
+                        <LinqusAutoCompleteComboBox
                             name="group"
                             label={t("courseGroup", "講座分類")}
                             options={options}
                         />
                     </DialogContent>
                     <DialogActions sx={{ p: 3, pt: 0 }}>
-                        <MiraCalButton
+                        <LinqusButton
                             variant="contained"
                             type="submit"
                             disabled={mutation.isPending}
                         >
                             {t("save", "保存")}
-                        </MiraCalButton>
-                        <MiraCalButton
+                        </LinqusButton>
+                        <LinqusButton
                             variant="contained"
                             onClick={close}
                         >
                             {t("cancel", "キャンセル")}
-                        </MiraCalButton>
+                        </LinqusButton>
                     </DialogActions>
-                </MiraCalForm>
+                </LinqusForm>
             </Formik>
         </Dialog>
     );

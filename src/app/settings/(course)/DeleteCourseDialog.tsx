@@ -7,9 +7,9 @@ import { Formik } from "formik";
 import * as yup from "yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Course } from "@/API";
-import MiraCalForm from "@/components/MiraCalForm";
-import MiraCalTextField from "@/components/MiraCalTextField";
-import MiraCalButton from "@/components/MiraCalButton";
+import LinqusForm from "@/components/LinqusForm";
+import LinqusTextField from "@/components/LinqusTextField";
+import LinqusButton from "@/components/LinqusButton";
 import { useEnqueueSnackbar } from "@/hooks/ui";
 import { queryKeys } from "@/services/queryKeys";
 import { graphqlCourseResourcesByCourseId, graphqlCourseUserInfosByCourseId, graphqlDeleteCourseUserInfo } from "@/services/graphql";
@@ -110,7 +110,7 @@ export const DeleteCourseDialog: FC<DeleteCourseDialogProps> = ({
                 initialValues={initialValues}
                 onSubmit={onSubmit}
             >
-                <MiraCalForm disablePadding disableGap>
+                <LinqusForm disablePadding disableGap>
                     <DialogContent sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
                         <DialogContentText>
                             {t("deletionDescription", "次の講座が削除されます。")}
@@ -128,28 +128,28 @@ export const DeleteCourseDialog: FC<DeleteCourseDialogProps> = ({
                         <DialogContentText>
                             {t("pushDeleteButton", "選択中の{{count}}件の講座を削除するには「delete completely」を入力してから削除ボタンを押してください。", { count: data?.length })}
                         </DialogContentText>
-                        <MiraCalTextField
+                        <LinqusTextField
                             name="key"
                             type="text"
                         />
                     </DialogContent>
                     <DialogActions sx={{ p: 3, pt: 0 }}>
-                        <MiraCalButton
+                        <LinqusButton
                             variant="contained"
                             type="submit"
                             disabled={mutation.isPending}
                         >
                             {t("delete", "削除")}
-                        </MiraCalButton>
-                        <MiraCalButton
+                        </LinqusButton>
+                        <LinqusButton
                             variant="contained"
                             onClick={close}
                             disabled={mutation.isPending}
                         >
                             {t("cancel", "キャンセル")}
-                        </MiraCalButton>
+                        </LinqusButton>
                     </DialogActions>
-                </MiraCalForm>
+                </LinqusForm>
             </Formik>
         </Dialog>
     );

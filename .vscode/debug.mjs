@@ -1,5 +1,5 @@
-import { handler } from "../amplify/backend/function/miracalGetResourceURL/src/index.mjs";
-import event from "../amplify/backend/function/miracalGetResourceURL/src/event.json" assert {type: 'json'};
+import { handler } from "../amplify/backend/function/linqusGetResourceURL/src/index.mjs";
+import event from "../amplify/backend/function/linqusGetResourceURL/src/event.json" assert {type: 'json'};
 
 (async function(){
 

@@ -3,7 +3,7 @@
 import { useTranslation } from "react-i18next";
 import Link from "next/link";
 import { Box, Typography } from "@mui/material";
-import MiraCalBreadcrumbs from "@/components/MiraCalBreadcrumbs";
+import LinqusBreadcrumbs from "@/components/LinqusBreadcrumbs";
 import { useCourseResource } from "../hook";
 import { useCourseUsers } from "./user";
 import EditUsersTable from "./EditUsersTable";
@@ -21,13 +21,13 @@ export default function Page() {
 
     return (
         <>
-            <MiraCalBreadcrumbs>
+            <LinqusBreadcrumbs>
                 <Link href="/">{t("home", "ホーム")}</Link>
                 <Link href="/editCourses">{t("editCourses", "講座編集")}</Link>
                 <Link href={`/editCourses/${groupId}`}>{group?.name}</Link>
                 <Link href={`/editCourses/${groupId}/${courseId}`}>{course?.name}</Link>
                 <Typography>{t("editUsers", "講座受講ユーザー")}</Typography>
-            </MiraCalBreadcrumbs>
+            </LinqusBreadcrumbs>
             <Box>
                 {query.isLoading && (
                     <p>loading...</p>

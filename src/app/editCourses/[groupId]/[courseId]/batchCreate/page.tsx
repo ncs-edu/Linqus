@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import Link from "next/link";
 import { Box, Typography } from "@mui/material";
-import MiraCalBreadcrumbs from "@/components/MiraCalBreadcrumbs";
+import LinqusBreadcrumbs from "@/components/LinqusBreadcrumbs";
 import { useUpdatedAt } from "@/hooks/ui";
 import { useCourseResource } from "../hook";
 import BatchCreateForm from "./BatchCreateForm";
@@ -23,13 +23,13 @@ export default function Page() {
 
     return (
         <>
-            <MiraCalBreadcrumbs>
+            <LinqusBreadcrumbs>
                 <Link href="/">{t("home", "ホーム")}</Link>
                 <Link href="/editCourses">{t("editCourses", "講座編集")}</Link>
                 <Link href={`/editCourses/${groupId}`}>{group?.name}</Link>
                 <Link href={`/editCourses/${groupId}/${courseId}`}>{course?.name}</Link>
                 <Typography>{t("batchCreate", "一括作成")}</Typography>
-            </MiraCalBreadcrumbs>
+            </LinqusBreadcrumbs>
             <Box>
                 {courseResource.query.isLoading && (
                     <p>loading...</p>

@@ -10,12 +10,12 @@ import { GraphQLResult, graphqlOperation } from "@aws-amplify/api-graphql";
 import { UpdateCourseGroupInput, UpdateCourseGroupMutation, UpdateCourseGroupMutationVariables } from "@/API";
 import { updateCourseGroup } from "@/graphql/mutations";
 import { client } from "@/components/APIClientProvider";
-import MiraCalForm from "@/components/MiraCalForm";
-import MiraCalTextField from "@/components/MiraCalTextField";
+import LinqusForm from "@/components/LinqusForm";
+import LinqusTextField from "@/components/LinqusTextField";
 import { useEnqueueSnackbar } from "@/hooks/ui";
 import { useListQueries } from "../../hook";
-import MiraCalFormAction from "@/components/MiraCalFormAction";
-import MiraCalButton from "@/components/MiraCalButton";
+import LinqusFormAction from "@/components/LinqusFormAction";
+import LinqusButton from "@/components/LinqusButton";
 import { queryKeys } from "@/services/queryKeys";
 
 type FormValues = {
@@ -102,28 +102,28 @@ export const EditCourseGroupForm: FC<EditCourseGroupFormProps> = ({ id }) => {
                 initialValues={initialValues}
                 onSubmit={onSubmit}
             >
-                <MiraCalForm>
-                    <MiraCalTextField
+                <LinqusForm>
+                    <LinqusTextField
                         name="id"
                         label={t("id", "ID")}
                         type="text"
                         disabled={true}
                     />
-                    <MiraCalTextField
+                    <LinqusTextField
                         name="name"
                         label={t("courseGroup", "講座分類")}
                         type="text"
                     />
-                    <MiraCalFormAction>
-                        <MiraCalButton
+                    <LinqusFormAction>
+                        <LinqusButton
                             variant="contained"
                             type="submit"
                             disabled={mutation.isPending}
                         >
                             {t("save", "保存")}
-                        </MiraCalButton>
-                    </MiraCalFormAction>
-                </MiraCalForm>
+                        </LinqusButton>
+                    </LinqusFormAction>
+                </LinqusForm>
             </Formik>
         </Box>
     );

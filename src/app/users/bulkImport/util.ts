@@ -1,10 +1,10 @@
 "use client";
 
 import { parse } from "csv-parse/sync";
-import { MiraCalUser } from "@/types/user";
+import { LinqusUser } from "@/types/user";
 
-export function getMiraCalUsersFromCsv(csv: string) {
-    const users: MiraCalUser[] = [];
+export function getLinqusUsersFromCsv(csv: string) {
+    const users: LinqusUser[] = [];
 
     try {
         var rows: { [key: string]: string | undefined }[] = parse(csv, {
@@ -14,7 +14,7 @@ export function getMiraCalUsersFromCsv(csv: string) {
         });
 
         for(const row of rows) {
-            const user: MiraCalUser = {
+            const user: LinqusUser = {
                 id: row["ID"] ?? "",
                 name: row["氏名"] ?? "",
                 email: row["メールアドレス"] ?? "",

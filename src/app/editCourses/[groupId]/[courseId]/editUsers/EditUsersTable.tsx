@@ -7,11 +7,11 @@ import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import MenuIcon from "@mui/icons-material/Menu";
 import EditIcon from "@mui/icons-material/Edit";
 import { createColumnHelper } from "@tanstack/react-table";
-import MiraCalSelectCheckboxHeader from "@/components/MiraCalSelectCheckboxHeader";
-import MiraCalSelectCheckboxCell from "@/components/MiraCalSelectCheckboxCell";
+import LinqusSelectCheckboxHeader from "@/components/LinqusSelectCheckboxHeader";
+import LinqusSelectCheckboxCell from "@/components/LinqusSelectCheckboxCell";
 import { CourseUser, UseCourseUsersResult } from "./user";
 import { useTable, useTableOption } from "@/hooks/table";
-import MiraCalTable from "@/components/MiraCalTable";
+import LinqusTable from "@/components/LinqusTable";
 import DebouncedTextField from "@/components/DebouncedTextField";
 import { useDialogStateWithData, useMenu } from "@/hooks/ui";
 import BulkEditUserDialog from "./BulkEditUserDialog";
@@ -45,8 +45,8 @@ export const EditUsersTable: FC<EditUsersTableProps> = ({ query }) => {
     const columns = useMemo(() => [
         columnHelper.display({
             id: "select",
-            header: MiraCalSelectCheckboxHeader,
-            cell: MiraCalSelectCheckboxCell,
+            header: LinqusSelectCheckboxHeader,
+            cell: LinqusSelectCheckboxCell,
             maxSize: 20,
         }),
         columnHelper.accessor("id", {
@@ -201,7 +201,7 @@ export const EditUsersTable: FC<EditUsersTableProps> = ({ query }) => {
                     )}
                 </Box>
                 <Box>
-                    <MiraCalTable
+                    <LinqusTable
                         table={table}
                     />
                 </Box>

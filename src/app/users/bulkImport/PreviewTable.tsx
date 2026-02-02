@@ -4,12 +4,12 @@ import { FC, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useField } from "formik";
 import { createColumnHelper } from "@tanstack/react-table";
-import MiraCalTable from "@/components/MiraCalTable";
+import LinqusTable from "@/components/LinqusTable";
 import { useTable, useTableOption } from "@/hooks/table";
-import { MiraCalUser } from "@/types/user";
-import { getMiraCalUsersFromCsv } from "./util";
+import { LinqusUser } from "@/types/user";
+import { getLinqusUsersFromCsv } from "./util";
 
-const columnHelper = createColumnHelper<MiraCalUser>();
+const columnHelper = createColumnHelper<LinqusUser>();
 
 type PreviewTableProps = {
     name: string,
@@ -19,7 +19,7 @@ export const PreviewTable: FC<PreviewTableProps> = ({ name }) => {
     const { t } = useTranslation("translation", { keyPrefix: "users/bulkImport/PreviewTable" });
     const [field, meta, helper] = useField<string>(name);
 
-    const users = useMemo(() => getMiraCalUsersFromCsv(field.value), [field.value]);
+    const users = useMemo(() => getLinqusUsersFromCsv(field.value), [field.value]);
 
     const columns = useMemo(() => [
         columnHelper.accessor("id", {
@@ -45,7 +45,7 @@ export const PreviewTable: FC<PreviewTableProps> = ({ name }) => {
         }),
     ], [t]);
 
-    const options = useTableOption<MiraCalUser>({
+    const options = useTableOption<LinqusUser>({
         // sorting: [{
         //     id: "id",
         //     desc: false,
@@ -55,7 +55,7 @@ export const PreviewTable: FC<PreviewTableProps> = ({ name }) => {
     const table = useTable({ data: users, columns, options });
 
     return (
-        <MiraCalTable
+        <LinqusTable
             table={table}
         />
     );

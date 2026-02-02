@@ -12,10 +12,10 @@ import { createCourseGroup } from "@/graphql/mutations";
 import { CreateCourseGroupInput, CreateCourseGroupMutation, CreateCourseGroupMutationVariables } from "@/API";
 import { useEnqueueSnackbar } from "@/hooks/ui";
 import { client } from "@/components/APIClientProvider";
-import MiraCalForm from "@/components/MiraCalForm";
-import MiraCalTextField from "@/components/MiraCalTextField";
-import MiraCalFormAction from "@/components/MiraCalFormAction";
-import MiraCalButton from "@/components/MiraCalButton";
+import LinqusForm from "@/components/LinqusForm";
+import LinqusTextField from "@/components/LinqusTextField";
+import LinqusFormAction from "@/components/LinqusFormAction";
+import LinqusButton from "@/components/LinqusButton";
 import { queryKeys } from "@/services/queryKeys";
 
 async function graphqlCreateCourseGroup(input: CreateCourseGroupInput) {
@@ -89,22 +89,22 @@ export const CreateCourseGroupForm: FC<CreateCourseGroupFormProps> = ({ update }
                 initialValues={initialValues}
                 onSubmit={onSubmit}
             >
-                <MiraCalForm>
-                    <MiraCalTextField
+                <LinqusForm>
+                    <LinqusTextField
                         name="name"
                         label={t("courseGroup", "講座分類")}
                         type="text"
                     />
-                    <MiraCalFormAction>
-                        <MiraCalButton
+                    <LinqusFormAction>
+                        <LinqusButton
                             variant="contained"
                             type="submit"
                             disabled={mutation.isPending}
                         >
                             {t("createCourseGroup", "講座分類作成")}
-                        </MiraCalButton>
-                    </MiraCalFormAction>
-                </MiraCalForm>
+                        </LinqusButton>
+                    </LinqusFormAction>
+                </LinqusForm>
             </Formik>
         </Box>
     );

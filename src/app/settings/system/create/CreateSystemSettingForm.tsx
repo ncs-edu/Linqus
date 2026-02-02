@@ -9,10 +9,10 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { graphqlOperation, GraphQLResult } from "@aws-amplify/api-graphql";
 import { CreateSystemSettingInput, CreateSystemSettingMutation, CreateSystemSettingMutationVariables } from "@/API";
 import { client } from "@/components/APIClientProvider";
-import MiraCalForm from "@/components/MiraCalForm";
-import MiraCalTextField from "@/components/MiraCalTextField";
-import MiraCalFormAction from "@/components/MiraCalFormAction";
-import MiraCalButton from "@/components/MiraCalButton";
+import LinqusForm from "@/components/LinqusForm";
+import LinqusTextField from "@/components/LinqusTextField";
+import LinqusFormAction from "@/components/LinqusFormAction";
+import LinqusButton from "@/components/LinqusButton";
 import { createSystemSetting } from "@/graphql/mutations";
 import { useEnqueueSnackbar } from "@/hooks/ui";
 import { queryKeys } from "@/services/queryKeys";
@@ -90,27 +90,27 @@ export const CreateSystemSettingForm: FC<CreateSystemSettingFormProps> = ({ upda
                 initialValues={initialValues}
                 onSubmit={onSubmit}
             >
-                <MiraCalForm>
-                    <MiraCalTextField
+                <LinqusForm>
+                    <LinqusTextField
                         name="id"
                         label={t("id", "ID")}
                         type="text"
                     />
-                    <MiraCalTextField
+                    <LinqusTextField
                         name="value"
                         label={t("value", "設定値")}
                         type="text"
                     />
-                    <MiraCalFormAction>
-                        <MiraCalButton
+                    <LinqusFormAction>
+                        <LinqusButton
                             variant="contained"
                             type="submit"
                             disabled={mutation.isPending}
                         >
                             {t("createSystemSetting", "システム設定作成")}
-                        </MiraCalButton>
-                    </MiraCalFormAction>
-                </MiraCalForm>
+                        </LinqusButton>
+                    </LinqusFormAction>
+                </LinqusForm>
             </Formik>
         </Box>
     );

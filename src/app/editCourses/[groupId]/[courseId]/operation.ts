@@ -4,7 +4,7 @@ import { remove, uploadData } from "aws-amplify/storage";
 import { fileTypeFromBlob } from "file-type";
 import { v4 as uuidv4 } from "uuid";
 import { CourseResource } from "@/API";
-import { FileUploadState } from "@/components/MiraCalFileUpload";
+import { FileUploadState } from "@/components/LinqusFileUpload";
 import { graphqlCreateCourseResource, graphqlUpdateCourseResource } from "./graphql";
 
 export type CourseResourceOperationParam = {

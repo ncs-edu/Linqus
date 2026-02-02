@@ -12,12 +12,12 @@ import GroupAddIcon from "@mui/icons-material/GroupAdd";
 import AddIcon from "@mui/icons-material/Add";
 import LockResetIcon from "@mui/icons-material/LockReset";
 import { createColumnHelper } from "@tanstack/react-table";
-import MiraCalSelectCheckboxHeader from "@/components/MiraCalSelectCheckboxHeader";
-import MiraCalSelectCheckboxCell from "@/components/MiraCalSelectCheckboxCell";
+import LinqusSelectCheckboxHeader from "@/components/LinqusSelectCheckboxHeader";
+import LinqusSelectCheckboxCell from "@/components/LinqusSelectCheckboxCell";
 import { useTable, useTableOption } from "@/hooks/table";
-import { MiraCalUser } from "@/types/user";
-import { useCommonData, useMiraCalUsersContext } from "./hook";
-import MiraCalTable from "@/components/MiraCalTable";
+import { LinqusUser } from "@/types/user";
+import { useCommonData, useLinqusUsersContext } from "./hook";
+import LinqusTable from "@/components/LinqusTable";
 import DebouncedTextField from "@/components/DebouncedTextField";
 import { useDialogStateWithData, useMenu } from "@/hooks/ui";
 import DeleteIcon from "@mui/icons-material/Delete";
@@ -26,11 +26,11 @@ import DeleteUserDialog from "./DeleteUserDialog";
 import BulkEditUserDialog from "./BulkEditUsersDialog";
 import ResetPasswordDialog from "./ResetPasswordDialog";
 
-type MiraCalUserRow = MiraCalUser & {
+type LinqusUserRow = LinqusUser & {
     isAdminString: string,
 };
 
-const columnHelper = createColumnHelper<MiraCalUserRow>();
+const columnHelper = createColumnHelper<LinqusUserRow>();
 
 type UsersTableProps = {
 
@@ -41,14 +41,14 @@ export const UsersTable: FC<UsersTableProps> = () => {
     const router = useRouter();
     const [filterShown, setFilterShown] = useState(true);
 
-    const query = useMiraCalUsersContext();
-    const data = useMemo(() => (query.data ?? []).map(x => { return { ...x, isAdminString: x.isAdmin ? t("isAdmin", "管理者") : "" } as MiraCalUserRow; }), [query.data, t]);
+    const query = useLinqusUsersContext();
+    const data = useMemo(() => (query.data ?? []).map(x => { return { ...x, isAdminString: x.isAdmin ? t("isAdmin", "管理者") : "" } as LinqusUserRow; }), [query.data, t]);
 
     const columns = useMemo(() => [
         columnHelper.display({
             id: "select",
-            header: MiraCalSelectCheckboxHeader,
-            cell: MiraCalSelectCheckboxCell,
+            header: LinqusSelectCheckboxHeader,
+            cell: LinqusSelectCheckboxCell,
             maxSize: 20,
         }),
         columnHelper.accessor("id", {
@@ -74,7 +74,7 @@ export const UsersTable: FC<UsersTableProps> = () => {
         }),
     ], [t]);
 
-    const options = useTableOption<MiraCalUserRow>({
+    const options = useTableOption<LinqusUserRow>({
         sorting: [{
             id: "id",
             desc: false,
@@ -102,9 +102,9 @@ export const UsersTable: FC<UsersTableProps> = () => {
     const isSelected = table.getIsSomeRowsSelected() || table.getIsAllRowsSelected();
     const { menuProps, openHandler, withClose } = useMenu();
 
-    const bulkEditDialogState = useDialogStateWithData<MiraCalUser[]>();
-    const deleteDialogState = useDialogStateWithData<MiraCalUser[]>();
-    const resetPasswordDialogState = useDialogStateWithData<MiraCalUser[]>();
+    const bulkEditDialogState = useDialogStateWithData<LinqusUser[]>();
+    const deleteDialogState = useDialogStateWithData<LinqusUser[]>();
+    const resetPasswordDialogState = useDialogStateWithData<LinqusUser[]>();
     const selectedUsers = table.getSelectedRowModel().rows.map(x => x.original);
 
     const commonData = useCommonData();
@@ -243,7 +243,7 @@ export const UsersTable: FC<UsersTableProps> = () => {
                     )}
                 </Box>
                 <Box>
-                    <MiraCalTable
+                    <LinqusTable
                         table={table}
                         onRowClick={user => { router.push(`/users/${user.id}`); }}
                     />

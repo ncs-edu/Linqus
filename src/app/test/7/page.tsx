@@ -19,7 +19,7 @@ export default function Page() {
           enqueueSnackbar(e.message, { variant: "error" });
         }
       }, [enqueueSnackbar]);
-    const miracalGetResourceURL = useCallback(async () => {
+    const linqusGetResourceURL = useCallback(async () => {
         try {
             const url = await graphqlGetResourceURL(resourcePath);
             console.log(url);
@@ -32,7 +32,7 @@ export default function Page() {
     return (
         <>
             <Box>
-                <Button variant="contained" onClick={miracalGetResourceURL}>miracalGetResourceURL</Button>
+                <Button variant="contained" onClick={linqusGetResourceURL}>linqusGetResourceURL</Button>
             </Box>
             <Box sx={{ mt: 2 }}>
                 <TextField label="Resource URL" value={resourcePath} variant="outlined" fullWidth onChange={(e) => {

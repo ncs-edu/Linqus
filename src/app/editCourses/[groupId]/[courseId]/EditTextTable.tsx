@@ -12,9 +12,9 @@ import PeopleAltIcon from "@mui/icons-material/PeopleAlt";
 import DeleteIcon from "@mui/icons-material/Delete";
 import { createColumnHelper } from "@tanstack/react-table";
 import { CourseResource } from "@/API";
-import MiraCalSelectCheckboxHeader from "@/components/MiraCalSelectCheckboxHeader";
-import MiraCalSelectCheckboxCell from "@/components/MiraCalSelectCheckboxCell";
-import MiraCalTable from "@/components/MiraCalTable";
+import LinqusSelectCheckboxHeader from "@/components/LinqusSelectCheckboxHeader";
+import LinqusSelectCheckboxCell from "@/components/LinqusSelectCheckboxCell";
+import LinqusTable from "@/components/LinqusTable";
 import DebouncedTextField from "@/components/DebouncedTextField";
 import { startsWith, useTable, useTableOption } from "@/hooks/table";
 import { useDialogStateWithData, useMenu } from "@/hooks/ui";
@@ -54,8 +54,8 @@ export const EditTextTable: FC<EditTextTableProps> = () => {
     const columns = useMemo(() => [
         columnHelper.display({
             id: "select",
-            header: MiraCalSelectCheckboxHeader,
-            cell: MiraCalSelectCheckboxCell,
+            header: LinqusSelectCheckboxHeader,
+            cell: LinqusSelectCheckboxCell,
             maxSize: 20,
         }),
         columnHelper.accessor("id", {
@@ -218,7 +218,7 @@ export const EditTextTable: FC<EditTextTableProps> = () => {
                     )}
                 </Box>
                 <Box>
-                    <MiraCalTable
+                    <LinqusTable
                         table={table}
                         onRowClick={x => { router.push(`/editCourses/${group?.id}/${course?.id}/${x.id}`); }}
                     />

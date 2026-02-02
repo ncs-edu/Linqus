@@ -1,9 +1,9 @@
 "use client";
 
-import MiraCalErrorAlert from "@/components/MiraCalErrorAlert";
-import MiraCalForm from "@/components/MiraCalForm";
-import MiraCalFormAction from "@/components/MiraCalFormAction";
-import MiraCalTextField from "@/components/MiraCalTextField";
+import LinqusErrorAlert from "@/components/LinqusErrorAlert";
+import LinqusForm from "@/components/LinqusForm";
+import LinqusFormAction from "@/components/LinqusFormAction";
+import LinqusTextField from "@/components/LinqusTextField";
 import { useUpdateUserInfo } from "@/hooks/auth";
 import { useEnqueueSnackbar } from "@/hooks/ui";
 import { Box, Button, Typography } from "@mui/material";
@@ -68,18 +68,18 @@ export const ConfirmUserSettingsForm: FC<ConfirmUserSettingsFormProps> = ({ conf
                 initialValues={initialValues}
                 onSubmit={onSubmit}
             >
-                <MiraCalForm>
-                    <MiraCalTextField
+                <LinqusForm>
+                    <LinqusTextField
                         name="confirmationCode"
                         label={t("confirmationCode", "確認コード")}
                         type="text"
                     />
-                    <MiraCalErrorAlert error={mutation.error} />
-                    <MiraCalFormAction>
+                    <LinqusErrorAlert error={mutation.error} />
+                    <LinqusFormAction>
                         <Button variant="contained" type="submit" disabled={mutation.isPending}>{t("submit", "入力")}</Button>
                         <Button variant="contained" onClick={cancel}>{t("cancel", "キャンセル")}</Button>
-                    </MiraCalFormAction>
-                </MiraCalForm>
+                    </LinqusFormAction>
+                </LinqusForm>
             </Formik>
         </Box>
     );

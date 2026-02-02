@@ -9,10 +9,10 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import AddIcon from "@mui/icons-material/Add";
 import { createColumnHelper } from "@tanstack/react-table";
 import { SystemSetting } from "@/API";
-import MiraCalTable from "@/components/MiraCalTable";
+import LinqusTable from "@/components/LinqusTable";
 import DebouncedTextField from "@/components/DebouncedTextField";
-import MiraCalSelectCheckboxHeader from "@/components/MiraCalSelectCheckboxHeader";
-import MiraCalSelectCheckboxCell from "@/components/MiraCalSelectCheckboxCell";
+import LinqusSelectCheckboxHeader from "@/components/LinqusSelectCheckboxHeader";
+import LinqusSelectCheckboxCell from "@/components/LinqusSelectCheckboxCell";
 import { useTable, useTableOption } from "@/hooks/table";
 import { useDialogStateWithData, useMenu } from "@/hooks/ui";
 import { useListQueries } from "../hook";
@@ -34,8 +34,8 @@ export const SystemSettingsTable: FC<SystemSettingsTableProps> = ({  }) => {
     const columns = useMemo(() => [
         columnHelper.display({
             id: "select",
-            header: MiraCalSelectCheckboxHeader,
-            cell: MiraCalSelectCheckboxCell,
+            header: LinqusSelectCheckboxHeader,
+            cell: LinqusSelectCheckboxCell,
             maxSize: 20,
         }),
         columnHelper.accessor("id", {
@@ -105,7 +105,7 @@ export const SystemSettingsTable: FC<SystemSettingsTableProps> = ({  }) => {
                 </Box>
             </Box>
             <Box>
-                <MiraCalTable
+                <LinqusTable
                     table={table}
                     onRowClick={x => router.push(`/settings/system/${x.id}`)}
                 />

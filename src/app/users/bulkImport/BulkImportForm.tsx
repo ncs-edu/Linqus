@@ -7,18 +7,18 @@ import { Formik } from "formik";
 import * as yup from 'yup'
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEnqueueSnackbar } from "@/hooks/ui";
-import MiraCalForm from "@/components/MiraCalForm";
-import MiraCalFormAction from "@/components/MiraCalFormAction";
-import MiraCalButton from "@/components/MiraCalButton";
-import MiraCalCsvField from "@/components/MiraCalCsvField";
-import MiraCalLinearProgressWithLabel from "@/components/MiraCalLinearProgressWithLabel";
+import LinqusForm from "@/components/LinqusForm";
+import LinqusFormAction from "@/components/LinqusFormAction";
+import LinqusButton from "@/components/LinqusButton";
+import LinqusCsvField from "@/components/LinqusCsvField";
+import LinqusLinearProgressWithLabel from "@/components/LinqusLinearProgressWithLabel";
 import { useGetSystemSetting } from "@/services/graphql";
 import { initialPassword } from "@/services/SystemSettingsKey";
-import { MiraCalUser } from "@/types/user";
+import { LinqusUser } from "@/types/user";
 import PreviewTable from "./PreviewTable";
-import { useMiraCalUsersContext } from "../hook";
-import { createMiraCalUser, invalidateMiraCalUserQuery } from "../user";
-import { getMiraCalUsersFromCsv, isValidEmail } from "./util";
+import { useLinqusUsersContext } from "../hook";
+import { createLinqusUser, invalidateLinqusUserQuery } from "../user";
+import { getLinqusUsersFromCsv, isValidEmail } from "./util";
 
 type FormValues = {
     csv: string,
@@ -34,7 +34,7 @@ export const BulkImportForm: FC<BulkImportFormProps> = ({ update }) => {
 
     const [inputErrors, setInputErrors] = useState<string[]>([]);
 
-    const query = useMiraCalUsersContext();
+    const query = useLinqusUsersContext();
     const currentUsers = query.data ?? [];
     const currentUserIds = new Set(currentUsers.map(x => x.id));
 
@@ -54,7 +54,7 @@ export const BulkImportForm: FC<BulkImportFormProps> = ({ update }) => {
     const queryClient = useQueryClient();
     const mutation = useMutation({
         async mutationFn(values: FormValues) {
-            const users = getMiraCalUsersFromCsv(values.csv);
+            const users = getLinqusUsersFromCsv(values.csv);
 
             const initialPassword = qinitialPassword.data?.value;
             if (!initialPassword) {
@@ -97,12 +97,12 @@ export const BulkImportForm: FC<BulkImportFormProps> = ({ update }) => {
 
             // ユーザー作成
             // Promise.allで並列処理すると大量データの場合にネットワークエラーが発生するので、1件ずつ処理する
-            //const createdUsers = await Promise.all(users.map(user => createMiraCalUser(user)));
+            //const createdUsers = await Promise.all(users.map(user => createLinqusUser(user)));
             setTotalCount(users.length);
             setCurrentCount(0);
-            const createdUsers: MiraCalUser[] = [];
+            const createdUsers: LinqusUser[] = [];
             for(const user of users) {
-                createdUsers.push(await createMiraCalUser(user, initialPassword));
+                createdUsers.push(await createLinqusUser(user, initialPassword));
                 setCurrentCount(x => x + 1);
             }
             return createdUsers;
@@ -114,7 +114,7 @@ export const BulkImportForm: FC<BulkImportFormProps> = ({ update }) => {
             update();
 
             // ユーザー一覧取得クエリを無効化して再取得されるようにする
-            invalidateMiraCalUserQuery(queryClient);
+            invalidateLinqusUserQuery(queryClient);
         },
         onError(error, variables, context) {
             if (!!error.message) {
@@ -138,8 +138,8 @@ export const BulkImportForm: FC<BulkImportFormProps> = ({ update }) => {
             initialValues={initialValues}
             onSubmit={onSubmit}
         >
-            <MiraCalForm>
-                <MiraCalCsvField
+            <LinqusForm>
+                <LinqusCsvField
                     name="csv"
                     label={t("csv", "CSV")}
                     sampleUrl="/csv/createUsers.csv"
@@ -155,18 +155,18 @@ export const BulkImportForm: FC<BulkImportFormProps> = ({ update }) => {
                     name="csv"
                 />
                 {mutation.isPending && (
-                    <MiraCalLinearProgressWithLabel value={progressValue} label={progressLabel} />
+                    <LinqusLinearProgressWithLabel value={progressValue} label={progressLabel} />
                 )}
-                <MiraCalFormAction>
-                    <MiraCalButton
+                <LinqusFormAction>
+                    <LinqusButton
                         variant="contained"
                         type="submit"
                         disabled={mutation.isPending || !qinitialPassword.isFetched}
                     >
                         {t("import", "取込")}
-                    </MiraCalButton>
-                </MiraCalFormAction>
-            </MiraCalForm>
+                    </LinqusButton>
+                </LinqusFormAction>
+            </LinqusForm>
         </Formik>
     );
 };

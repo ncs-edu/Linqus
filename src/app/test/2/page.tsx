@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { Box, List, ListItemButton, ListItemText, Typography } from "@mui/material";
-import { MiraCalPDF } from "@/components/MiraCalPDF";
+import { LinqusPDF } from "@/components/LinqusPDF";
 import { useContentsHeight, useUpdatedAt } from "@/hooks/ui";
 
 export default function Page() {
@@ -28,7 +28,7 @@ export default function Page() {
             </ListItemButton>
         </List>
         <Box ref={elementRef}></Box>
-        <MiraCalPDF key={updatedAt} url={`/mistitled_outlines_example.pdf#page=${page}`} width="100%" height={`${contentsHeight}`} />
+        <LinqusPDF key={updatedAt} url={`/mistitled_outlines_example.pdf#page=${page}`} width="100%" height={`${contentsHeight}`} />
         </>
     );
 };

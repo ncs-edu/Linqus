@@ -5,13 +5,13 @@ export type AmplifyDependentResourcesAttributes = {
       "ApiName": "string",
       "RootUrl": "string"
     },
-    "miracal": {
+    "linqus": {
       "GraphQLAPIEndpointOutput": "string",
       "GraphQLAPIIdOutput": "string"
     }
   },
   "auth": {
-    "miracal0da079b7": {
+    "linqus0da079b7": {
       "AppClientID": "string",
       "AppClientIDWeb": "string",
       "IdentityPoolId": "string",
@@ -33,7 +33,7 @@ export type AmplifyDependentResourcesAttributes = {
       "Name": "string",
       "Region": "string"
     },
-    "miracalGetResourceURL": {
+    "linqusGetResourceURL": {
       "Arn": "string",
       "LambdaExecutionRole": "string",
       "LambdaExecutionRoleArn": "string",
@@ -42,7 +42,7 @@ export type AmplifyDependentResourcesAttributes = {
     }
   },
   "storage": {
-    "miracalStorage": {
+    "linqusStorage": {
       "BucketName": "string",
       "Region": "string"
     }

@@ -8,7 +8,7 @@
             "UserPoolId"
           ],
           "category": "auth",
-          "resourceName": "miracal0da079b7"
+          "resourceName": "linqus0da079b7"
         },
         {
           "attributes": [
@@ -22,14 +22,14 @@
       "providerPlugin": "awscloudformation",
       "service": "API Gateway"
     },
-    "miracal": {
+    "linqus": {
       "dependsOn": [
         {
           "attributes": [
             "UserPoolId"
           ],
           "category": "auth",
-          "resourceName": "miracal0da079b7"
+          "resourceName": "linqus0da079b7"
         }
       ],
       "output": {
@@ -42,7 +42,7 @@
           "defaultAuthentication": {
             "authenticationType": "AMAZON_COGNITO_USER_POOLS",
             "userPoolConfig": {
-              "userPoolId": "authmiracal0da079b7"
+              "userPoolId": "authlinqus0da079b7"
             }
           }
         }
@@ -52,7 +52,7 @@
     }
   },
   "auth": {
-    "miracal0da079b7": {
+    "linqus0da079b7": {
       "customAuth": false,
       "dependsOn": [],
       "frontendAuthConfig": {
@@ -87,7 +87,7 @@
             "IdentityPoolId"
           ],
           "category": "auth",
-          "resourceName": "miracal0da079b7"
+          "resourceName": "linqus0da079b7"
         }
       ],
       "providerPlugin": "awscloudformation",
@@ -103,13 +103,13 @@
             "UserPoolId"
           ],
           "category": "auth",
-          "resourceName": "miracal0da079b7"
+          "resourceName": "linqus0da079b7"
         }
       ],
       "providerPlugin": "awscloudformation",
       "service": "Lambda"
     },
-    "miracalGetResourceURL": {
+    "linqusGetResourceURL": {
       "build": true,
       "dependsOn": [
         {
@@ -118,14 +118,14 @@
             "GraphQLAPIEndpointOutput"
           ],
           "category": "api",
-          "resourceName": "miracal"
+          "resourceName": "linqus"
         },
         {
           "attributes": [
             "BucketName"
           ],
           "category": "storage",
-          "resourceName": "miracalStorage"
+          "resourceName": "linqusStorage"
         }
       ],
       "providerPlugin": "awscloudformation",
@@ -149,32 +149,32 @@
         }
       ]
     },
-    "AMPLIFY_function_miracalGetResourceURL_deploymentBucketName": {
+    "AMPLIFY_function_linqusGetResourceURL_deploymentBucketName": {
       "usedBy": [
         {
           "category": "function",
-          "resourceName": "miracalGetResourceURL"
+          "resourceName": "linqusGetResourceURL"
         }
       ]
     },
-    "AMPLIFY_function_miracalGetResourceURL_s3Key": {
+    "AMPLIFY_function_linqusGetResourceURL_s3Key": {
       "usedBy": [
         {
           "category": "function",
-          "resourceName": "miracalGetResourceURL"
+          "resourceName": "linqusGetResourceURL"
         }
       ]
     }
   },
   "storage": {
-    "miracalStorage": {
+    "linqusStorage": {
       "dependsOn": [
         {
           "attributes": [
             "UserPoolId"
           ],
           "category": "auth",
-          "resourceName": "miracal0da079b7"
+          "resourceName": "linqus0da079b7"
         },
         {
           "attributes": [

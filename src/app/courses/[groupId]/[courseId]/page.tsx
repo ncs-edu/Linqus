@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Box, Typography } from "@mui/material";
-import MiraCalBreadcrumbs from "@/components/MiraCalBreadcrumbs";
+import LinqusBreadcrumbs from "@/components/LinqusBreadcrumbs";
 import { useCourseResource } from "./hook";
 
 export default function Page() {
@@ -29,12 +29,12 @@ export default function Page() {
 
     return (
         <>
-            <MiraCalBreadcrumbs>
+            <LinqusBreadcrumbs>
                 <Link href="/">{t("home", "ホーム")}</Link>
                 <Link href="/courses">{t("courses", "講座")}</Link>
                 <Link href={`/courses/${group?.id}`}>{group?.name}</Link>
                 <Typography>{course?.name}</Typography>
-            </MiraCalBreadcrumbs>
+            </LinqusBreadcrumbs>
             <Box>
                 {courseResource.query.isLoading && (
                     <p>loading...</p>

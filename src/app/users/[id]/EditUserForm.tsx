@@ -5,21 +5,21 @@ import { useTranslation } from "react-i18next";
 import { Formik } from "formik";
 import * as yup from "yup";
 import { Box } from "@mui/material";
-import { MiraCalUser } from "@/types/user";
-import MiraCalForm from "@/components/MiraCalForm";
-import MiraCalTextField from "@/components/MiraCalTextField";
-import MiraCalAutoCompleteTextField from "@/components/MiraCalAutoCompleteTextField";
-import MiraCalCheckbox from "@/components/MiraCalCheckbox";
-import MiraCalFormAction from "@/components/MiraCalFormAction";
-import MiraCalButton from "@/components/MiraCalButton";
+import { LinqusUser } from "@/types/user";
+import LinqusForm from "@/components/LinqusForm";
+import LinqusTextField from "@/components/LinqusTextField";
+import LinqusAutoCompleteTextField from "@/components/LinqusAutoCompleteTextField";
+import LinqusCheckbox from "@/components/LinqusCheckbox";
+import LinqusFormAction from "@/components/LinqusFormAction";
+import LinqusButton from "@/components/LinqusButton";
 import { useEnqueueSnackbar } from "@/hooks/ui";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { UpdateExtraUserInfoInput } from "@/API";
 import { addUserToGroup, adminUpdateUserAttributes, removeUserFromGroup } from "@/services/AdminQueries";
 import { useAuthState } from "@/hooks/auth";
 import { graphqlUpdateExtraUserInfo } from "@/services/graphql";
-import { useMiraCalUsersContext } from "../hook";
-import { invalidateMiraCalUserQuery } from "../user";
+import { useLinqusUsersContext } from "../hook";
+import { invalidateLinqusUserQuery } from "../user";
 
 type EditUserFormProps = {
     id: string,
@@ -30,7 +30,7 @@ export const EditUserForm: FC<EditUserFormProps> = ({ id }) => {
 
     const authState = useAuthState();
 
-    const query = useMiraCalUsersContext();
+    const query = useLinqusUsersContext();
     const data = query.data ?? [];
     const user = data.find(x => x.id === id);
 
@@ -53,7 +53,7 @@ export const EditUserForm: FC<EditUserFormProps> = ({ id }) => {
     const supplements = Array.from(new Set(data.filter(x => !!x.supplement).map(x => x.supplement ?? ""))).toSorted()
                             .map(x => { return { value: x, label: x }});
 
-    const initialValues: MiraCalUser = useMemo(() => validationSchema.cast({
+    const initialValues: LinqusUser = useMemo(() => validationSchema.cast({
         id: user?.id,
         name: user?.name,
         email: user?.email,
@@ -65,7 +65,7 @@ export const EditUserForm: FC<EditUserFormProps> = ({ id }) => {
     const enqueueSnackbar = useEnqueueSnackbar();
     const queryClient = useQueryClient();
     const mutation = useMutation({
-        async mutationFn(user: MiraCalUser) {
+        async mutationFn(user: LinqusUser) {
             // cognitoユーザー編集
             await adminUpdateUserAttributes(user);
 
@@ -88,13 +88,13 @@ export const EditUserForm: FC<EditUserFormProps> = ({ id }) => {
                 name: user.name,
                 email: user.email,
                 isAdmin: user.isAdmin,
-            } as MiraCalUser;
+            } as LinqusUser;
         },
         onSuccess(data, variables, context) {
             enqueueSnackbar(t("saved", "保存しました。"), { variant: "success" });
 
             // ユーザー一覧取得クエリを無効化して再取得されるようにする
-            invalidateMiraCalUserQuery(queryClient);
+            invalidateLinqusUserQuery(queryClient);
         },
         onError(error, variables, context) {
             if (!!error.message) {
@@ -110,7 +110,7 @@ export const EditUserForm: FC<EditUserFormProps> = ({ id }) => {
         },
     });
 
-    const onSubmit = useCallback((values: MiraCalUser) => mutation.mutate(values), [mutation]);
+    const onSubmit = useCallback((values: LinqusUser) => mutation.mutate(values), [mutation]);
 
     if (data.length === 0) {
         return null;
@@ -122,52 +122,52 @@ export const EditUserForm: FC<EditUserFormProps> = ({ id }) => {
 
     return (
         <Box maxWidth="sm">
-            <Formik<MiraCalUser>
+            <Formik<LinqusUser>
                 validationSchema={validationSchema}
                 initialValues={initialValues}
                 onSubmit={onSubmit}
             >
-                <MiraCalForm>
-                    <MiraCalTextField
+                <LinqusForm>
+                    <LinqusTextField
                         name="id"
                         label={t("id", "ID")}
                         type="text"
                         disabled={true}
                     />
-                    <MiraCalTextField
+                    <LinqusTextField
                         name="email"
                         label={t("email", "メールアドレス")}
                         type="email"
                     />
-                    <MiraCalTextField
+                    <LinqusTextField
                         name="name"
                         label={t("name", "氏名")}
                         type="text"
                     />
-                    <MiraCalAutoCompleteTextField
+                    <LinqusAutoCompleteTextField
                         name="supplementCategory"
                         label={t("supplementCategory", "補足分類")}
                         options={supplementCategories}
                     />
-                    <MiraCalAutoCompleteTextField
+                    <LinqusAutoCompleteTextField
                         name="supplement"
                         label={t("supplement", "補足")}
                         options={supplements}
                     />
-                    <MiraCalCheckbox
+                    <LinqusCheckbox
                         name="isAdmin"
                         label={t("admin", "管理者")}
                     />
-                    <MiraCalFormAction>
-                        <MiraCalButton
+                    <LinqusFormAction>
+                        <LinqusButton
                             variant="contained"
                             type="submit"
                             disabled={mutation.isPending}
                         >
                             {t("save", "保存")}
-                        </MiraCalButton>
-                    </MiraCalFormAction>
-                </MiraCalForm>
+                        </LinqusButton>
+                    </LinqusFormAction>
+                </LinqusForm>
             </Formik>
         </Box>
     );

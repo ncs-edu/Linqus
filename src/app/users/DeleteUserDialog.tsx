@@ -7,13 +7,13 @@ import { Formik } from "formik";
 import * as yup from "yup";
 import { useEnqueueSnackbar } from "@/hooks/ui";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { MiraCalUser } from "@/types/user";
-import MiraCalForm from "@/components/MiraCalForm";
-import MiraCalTextField from "@/components/MiraCalTextField";
-import MiraCalButton from "@/components/MiraCalButton";
-import MiraCalLinearProgressWithLabel from "@/components/MiraCalLinearProgressWithLabel";
+import { LinqusUser } from "@/types/user";
+import LinqusForm from "@/components/LinqusForm";
+import LinqusTextField from "@/components/LinqusTextField";
+import LinqusButton from "@/components/LinqusButton";
+import LinqusLinearProgressWithLabel from "@/components/LinqusLinearProgressWithLabel";
 import { useAuthState } from "@/hooks/auth";
-import { deleteMiraCalUser, invalidateMiraCalUserQuery } from "./user";
+import { deleteLinqusUser, invalidateLinqusUserQuery } from "./user";
 
 type FormValues = {
     key: string,
@@ -22,7 +22,7 @@ type FormValues = {
 type DeleteUserDialogProps = {
     isOpened: boolean,
     close: () => void,
-    data: MiraCalUser[] | null,
+    data: LinqusUser[] | null,
 
     resetRowSelection: () => void,
 };
@@ -49,12 +49,12 @@ export const DeleteUserDialog: FC<DeleteUserDialogProps> = ({ isOpened, close, d
     const mutation = useMutation({
         async mutationFn(values: FormValues) {
             // Promise.allで並列処理すると大量データの場合にネットワークエラーが発生するので、1件ずつ処理する
-            //const deletedUsers = await Promise.all((data ?? []).map(user => deleteMiraCalUser(user)));
+            //const deletedUsers = await Promise.all((data ?? []).map(user => deleteLinqusUser(user)));
             setTotalCount((data ?? []).length);
             setCurrentCount(0);
             const deletedUsers = [];
             for(const user of (data ?? [])) {
-                deletedUsers.push(await deleteMiraCalUser(user));
+                deletedUsers.push(await deleteLinqusUser(user));
                 setCurrentCount(x => x + 1);
             }
             return deletedUsers;
@@ -63,7 +63,7 @@ export const DeleteUserDialog: FC<DeleteUserDialogProps> = ({ isOpened, close, d
             enqueueSnackbar(t("userDeleted", "ユーザーを削除しました。"), { variant: "success" });
 
             // ユーザー一覧取得クエリを無効化して再取得されるようにする
-            invalidateMiraCalUserQuery(queryClient);
+            invalidateLinqusUserQuery(queryClient);
 
             // テーブルの行選択をリセット
             resetRowSelection();
@@ -95,7 +95,7 @@ export const DeleteUserDialog: FC<DeleteUserDialogProps> = ({ isOpened, close, d
                 initialValues={initialValues}
                 onSubmit={onSubmit}
             >
-                <MiraCalForm disablePadding disableGap>
+                <LinqusForm disablePadding disableGap>
                     <DialogContent sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
                         <DialogContentText>
                             {includeOperatingUser ? (
@@ -104,31 +104,31 @@ export const DeleteUserDialog: FC<DeleteUserDialogProps> = ({ isOpened, close, d
                                 t("pushDeleteButton", "選択中の{{count}}件のユーザーを削除するには「delete」を入力してから削除ボタンを押してください。", { count: data?.length })
                             )}
                         </DialogContentText>
-                        <MiraCalTextField
+                        <LinqusTextField
                             name="key"
                             type="text"
                             disabled={includeOperatingUser}
                         />
                         {mutation.isPending && (
-                            <MiraCalLinearProgressWithLabel value={progressValue} label={progressLabel} />
+                            <LinqusLinearProgressWithLabel value={progressValue} label={progressLabel} />
                         )}
                     </DialogContent>
                     <DialogActions sx={{ p: 3, pt: 0 }}>
-                        <MiraCalButton
+                        <LinqusButton
                             variant="contained"
                             type="submit"
                             disabled={includeOperatingUser || mutation.isPending}
                         >
                             {t("delete", "削除")}
-                        </MiraCalButton>
-                        <MiraCalButton
+                        </LinqusButton>
+                        <LinqusButton
                             variant="contained"
                             onClick={close}
                         >
                             {t("cancel", "キャンセル")}
-                        </MiraCalButton>
+                        </LinqusButton>
                     </DialogActions>
-                </MiraCalForm>
+                </LinqusForm>
             </Formik>
         </Dialog>
     );

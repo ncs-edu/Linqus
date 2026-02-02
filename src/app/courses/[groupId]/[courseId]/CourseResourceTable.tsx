@@ -10,7 +10,7 @@ import { createColumnHelper } from "@tanstack/react-table";
 import { CourseResource } from "@/API";
 import { startsWith, useTable, useTableOption } from "@/hooks/table";
 import DebouncedTextField from "@/components/DebouncedTextField";
-import MiraCalTable from "@/components/MiraCalTable";
+import LinqusTable from "@/components/LinqusTable";
 import { useCourseResource } from "./hook";
 
 type TableRowData = CourseResource & {
@@ -152,7 +152,7 @@ export const CourseResourceTable: FC<CourseResourceTableProps> = () => {
                     </Toolbar>
                 </Box>
                 <Box>
-                    <MiraCalTable
+                    <LinqusTable
                         table={table}
                         onRowClick={x => { router.push(`/courses/${group?.id}/${course?.id}/${x.id}`, {scroll: true}); }}
                     />

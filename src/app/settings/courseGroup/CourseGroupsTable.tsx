@@ -9,9 +9,9 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import AddIcon from "@mui/icons-material/Add";
 import { createColumnHelper } from "@tanstack/react-table";
 import { CourseGroup } from "@/API";
-import MiraCalSelectCheckboxHeader from "@/components/MiraCalSelectCheckboxHeader";
-import MiraCalSelectCheckboxCell from "@/components/MiraCalSelectCheckboxCell";
-import MiraCalTable from "@/components/MiraCalTable";
+import LinqusSelectCheckboxHeader from "@/components/LinqusSelectCheckboxHeader";
+import LinqusSelectCheckboxCell from "@/components/LinqusSelectCheckboxCell";
+import LinqusTable from "@/components/LinqusTable";
 import DebouncedTextField from "@/components/DebouncedTextField";
 import { useTable, useTableOption } from "@/hooks/table";
 import { useDialogStateWithData, useMenu } from "@/hooks/ui";
@@ -34,8 +34,8 @@ export const CourseGroupsTable: FC<CourseGroupsTableProps> = ({  }) => {
     const columns = useMemo(() => [
         columnHelper.display({
             id: "select",
-            header: MiraCalSelectCheckboxHeader,
-            cell: MiraCalSelectCheckboxCell,
+            header: LinqusSelectCheckboxHeader,
+            cell: LinqusSelectCheckboxCell,
             maxSize: 20,
         }),
         columnHelper.accessor("id", {
@@ -105,7 +105,7 @@ export const CourseGroupsTable: FC<CourseGroupsTableProps> = ({  }) => {
                 </Box>
             </Box>
             <Box>
-                <MiraCalTable
+                <LinqusTable
                     table={table}
                     onRowClick={courseGroup => router.push(`/settings/courseGroup/${courseGroup.id}`, {scroll: true})}
                 />

@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import Link from "next/link";
 import { Box, Typography } from "@mui/material";
-import MiraCalBreadcrumbs from "@/components/MiraCalBreadcrumbs";
+import LinqusBreadcrumbs from "@/components/LinqusBreadcrumbs";
 import { useUpdatedAt } from "@/hooks/ui";
 import { useCourseResource } from "../hook";
 import EditCourseResourceForm from "./EditCourseResourceForm";
@@ -24,13 +24,13 @@ export default function Page({ params }: { params: { resourceId: string }}) {
 
     return (
         <>
-            <MiraCalBreadcrumbs>
+            <LinqusBreadcrumbs>
                 <Link href="/">{t("home", "ホーム")}</Link>
                 <Link href="/editCourses">{t("editCourses", "講座編集")}</Link>
                 <Link href={`/editCourses/${group?.id}`}>{group?.name}</Link>
                 <Link href={`/editCourses/${group?.id}/${course?.id}`}>{course?.name}</Link>
                 <Typography>{data?.id}</Typography>
-            </MiraCalBreadcrumbs>
+            </LinqusBreadcrumbs>
             {!!data ? (
                 <EditCourseResourceForm key={updatedAt} update={update} courseResource={data} />
             ) : (
